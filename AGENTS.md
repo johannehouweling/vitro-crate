@@ -220,10 +220,8 @@ vitro-crate/
 │   │   ├── document_discovery.py, deposit_structure.py, rehome.py, remediation.py
 │   │   ├── field_kinds.py        Shared field-kind vocabulary (reference / identifier fields)
 │   │   ├── registry.py, _crate_mapping.py, dashboard.py, provenance.py
-│   │   ├── profiler.py, _resolve_cache.py
-│   │   └── directory.py, existing_crate.py, metadata_files.py
+│   │   └── profiler.py, _resolve_cache.py
 │   ├── writers/                 Output writers
-│   │   ├── rocrate_writer.py
 │   │   ├── provenance_dag.py    Entity-graph model + inventories
 │   │   ├── maturity_report.py   Maturity / FAIR HTML report
 │   │   ├── entity_explorer.py   Interactive React Flow entity graph
