@@ -87,3 +87,43 @@ def test_code_and_shape_names_exist() -> None:
             ):
                 missing.add(f"{doc.name}: {token}")
     assert not missing, f"docs name code or shapes nothing defines: {sorted(missing)}"
+
+
+# Runtime directories the tree names though a fresh checkout has none (gitignored).
+RUNTIME_DIRS = {"input/", "output/"}
+_TREE_ENTRY = re.compile(r"^((?:│   |    )*)[├└]── (.*)$")
+_TREE_NAME = re.compile(r"[\w.\-]+(?:/[\w.\-]+)*(?:\.(?:py|js|md|ya?ml|json|ttl|toml)\b|/)")
+
+
+def _tree_paths() -> list[str]:
+    """Every file and directory the AGENTS.md tree names, as a repo-relative path."""
+    text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    block = re.search(r"^## Project structure\n+```\n(.*?)^```", text, re.S | re.M)
+    assert block, "AGENTS.md has no fenced Project structure tree"
+    parents: list[str] = []  # parents[d] is the directory a depth-d entry sits in
+    paths = []
+    for line in block.group(1).splitlines():
+        entry = _TREE_ENTRY.match(line)
+        if not entry:
+            continue
+        depth = len(entry.group(1)) // 4
+        parent = parents[depth - 1] if depth else ""
+        del parents[depth:]
+        sub = ""  # `models/isa.py, tox.py`: names after the first share its folder
+        for token in entry.group(2).split():
+            name = token.rstrip(",")
+            if not _TREE_NAME.fullmatch(name):
+                break  # the description starts here: `Provider/model config` names nothing
+            name = name if "/" in name.rstrip("/") else sub + name
+            sub = name.rpartition("/")[0] + "/" if "/" in name.rstrip("/") else sub
+            paths.append(parent + name)
+            if name.endswith("/") and len(parents) == depth:
+                parents.append(parent + name)
+    return paths
+
+
+def test_project_tree_names_only_what_exists() -> None:
+    paths = _tree_paths()
+    assert "builder/tools/scanner.py" in paths, "the tree parser lost track of the nesting"
+    missing = [p for p in paths if p not in RUNTIME_DIRS and not (ROOT / p).exists()]
+    assert not missing, f"AGENTS.md's project tree names what does not exist: {missing}"
