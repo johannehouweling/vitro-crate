@@ -89,11 +89,12 @@ class TestTheNodeOfAnAssayThatHasAFolder:
         assert graph[LDH_ID]["additionalType"] == "Assay"
         assert graph[LDH_ID]["name"] == "LDH"
 
-    def test_its_identifier_is_the_folder_as_a_person_writes_it(self) -> None:
+    def test_its_identifier_is_the_folder_path(self) -> None:
         _state, graph = _two_assay_folders()
 
-        assert graph[LDH_ID]["identifier"] == LDH
-        assert graph[BMD_ID]["identifier"] == "Exposure scenarios/Assays/BMD analysis"
+        # ISA RO-Crate readers take no "/" in one (#918): the path, written with "_".
+        assert graph[LDH_ID]["identifier"] == LDH.replace("/", "_")
+        assert graph[BMD_ID]["identifier"] == "Exposure scenarios_Assays_BMD analysis"
 
     def test_no_name_derived_node_stands_beside_it(self) -> None:
         _state, graph = _two_assay_folders()
@@ -139,9 +140,9 @@ class TestAnEntityWithoutAFolderIsAsBefore:
         assert attach_files(state, to=assay.entity_id)["attached"] == 2
         graph = graph_of(state)
 
-        assert graph["#Study_study_study"]["identifier"] == "S-TEST1/study-study_study"
+        assert graph["#Study_study_study"]["identifier"] == "S-TEST1_study-study_study"
         assert graph["#Assay_assay_uptake"]["identifier"] == (
-            "S-TEST1/study-study_study/assay-assay_uptake"
+            "S-TEST1_study-study_study_assay-assay_uptake"
         )
         assert "#Assay_assay_uptake" in ids(graph["#Study_study_study"]["hasPart"])
         assert "#Assay_assay_uptake" not in ids(graph["./"]["hasPart"])
@@ -150,7 +151,7 @@ class TestAnEntityWithoutAFolderIsAsBefore:
         _state, graph = _two_assay_folders()
 
         assert graph["#Study_study_study"]["additionalType"] == "Study"
-        assert graph["#Study_study_study"]["identifier"] == "S-TEST1/study-study_study"
+        assert graph["#Study_study_study"]["identifier"] == "S-TEST1_study-study_study"
 
     def test_an_assay_without_a_folder_keeps_its_identifier_under_a_study_with_one(self) -> None:
         """It nests under the study's descriptor, as before. Nested under the
@@ -159,7 +160,7 @@ class TestAnEntityWithoutAFolderIsAsBefore:
 
         assert graph["study_01/"]["identifier"] == "study_01"
         assert graph["#Assay_assay_third"]["identifier"] == (
-            "S-TEST1/study-study_study/assay-assay_third"
+            "S-TEST1_study-study_study_assay-assay_third"
         )
 
 

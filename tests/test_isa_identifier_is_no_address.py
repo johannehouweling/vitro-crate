@@ -9,6 +9,8 @@ and with no accession under nothing.
 
 from __future__ import annotations
 
+import re
+
 from rocrate.rocrate import ROCrate
 
 from builder.state import CrateState, Entity, EntityProvenance, EntityType
@@ -56,18 +58,25 @@ class TestUnderADoi:
 
     def test_the_study_is_named_under_the_accession(self):
         assert (
-            _identifiers(_state(doi=DOI, accession="S-VHPS21"))["Study"] == "S-VHPS21/study-study_1"
+            _identifiers(_state(doi=DOI, accession="S-VHPS21"))["Study"] == "S-VHPS21_study-study_1"
         )
 
     def test_the_assay_is_named_under_its_study(self):
         assert (
             _identifiers(_state(doi=DOI, accession="S-VHPS21"))["Assay"]
-            == "S-VHPS21/study-study_1/assay-assay_1"
+            == "S-VHPS21_study-study_1_assay-assay_1"
         )
 
     def test_with_no_accession_they_are_named_under_nothing(self):
         found = _identifiers(_state(doi=DOI, accession=None))
-        assert (found["Study"], found["Assay"]) == ("study-study_1", "study-study_1/assay-assay_1")
+        assert (found["Study"], found["Assay"]) == ("study-study_1", "study-study_1_assay-assay_1")
+
+    def test_every_identifier_below_the_root_is_one_arctrl_reads(self):
+        """ARCtrl, the ISA RO-Crate reference implementation, reads a Study or an
+        Assay identifier made of letters, digits, _, - and spaces only (#918)."""
+        found = _identifiers(_state(doi=DOI, accession="S-VHPS21"))
+        for level in ("Study", "Assay"):
+            assert re.fullmatch(r"[A-Za-z0-9_\- ]+", found[level]), found[level]
 
     def test_no_identifier_below_the_root_is_an_address(self):
         found = _identifiers(_state(doi=DOI, accession="S-VHPS21"))
@@ -79,6 +88,6 @@ class TestUnderAnAccession:
         found = _identifiers(_state(doi=None, accession="S-VHPS26"))
         assert (found["Investigation"], found["Study"], found["Assay"]) == (
             "S-VHPS26",
-            "S-VHPS26/study-study_1",
-            "S-VHPS26/study-study_1/assay-assay_1",
+            "S-VHPS26_study-study_1",
+            "S-VHPS26_study-study_1_assay-assay_1",
         )
