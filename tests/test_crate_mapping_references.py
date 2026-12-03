@@ -191,6 +191,40 @@ class TestAssayMeasurementMethod:
         assert assay.get("measurementMethod") != "bao"
 
 
+class TestAssayMeasurementTechnique:
+    """How an assay measures, e.g. its detection instrument, as a BAO term (#916)."""
+
+    _INSTRUMENT = "http://www.bioassayontology.org/bao#BAO_0000697"
+
+    def _assay(self, technique: str, *terms) -> dict:
+        state = CrateState()
+        state.metadata.title = "Assay crate"
+        for term in terms:
+            state.add_entity(term)
+        state.add_entity(_ent("assay_1", "Assay", name="Uptake", measurementTechnique=technique))
+        assay = _by_id(_graph(state), "#Assay_assay_1")
+        assert assay is not None
+        return assay
+
+    def test_measurement_technique_references_defined_term(self):
+        term = _ent(self._INSTRUMENT, "DefinedTerm", name="detection instrument")
+        assay = self._assay(self._INSTRUMENT, term)
+        assert assay.get("measurementTechnique") == {"@id": self._INSTRUMENT}
+
+    def test_a_drafted_term_is_referenced_by_its_crate_id(self):
+        term = _ent("term_reader", "DefinedTerm", name="microplate reader", url=self._INSTRUMENT)
+        assay = self._assay("term_reader", term)
+        reference = assay.get("measurementTechnique")
+        assert isinstance(reference, dict) and reference.get("@id") != "term_reader"
+
+    def test_a_phrase_is_kept_as_written(self):
+        assay = self._assay("Spectramax M2 microplate reader")
+        assert assay.get("measurementTechnique") == "Spectramax M2 microplate reader"
+
+    def test_an_id_that_resolves_to_nothing_is_not_emitted(self):
+        assert self._assay("reader").get("measurementTechnique") is None
+
+
 class TestAssayDataFilesAndResources:
     def _state(self) -> CrateState:
         state = CrateState()

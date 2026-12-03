@@ -33,3 +33,33 @@ tox:AssayShouldReferenceKeyEvent a sh:NodeShape ;
         sh:message "Assay SHOULD reference the Key Event its endpoint reads out via schema:mentions, as its AOP-Wiki IRI https://aopwiki.org/events/<id>" ;
         sh:severity sh:Warning ;
     ] .
+
+# What an assay measures and how, e.g. its detection instrument, named by ontology
+# terms (isa_tox.md, Assay - Key Event). The ISA profile accepts text; this profile
+# asks for terms, because text cannot be searched or compared across assays.
+tox:AssayShouldNameItsMeasurementByOntologyTerms a sh:NodeShape ;
+    sh:name "An assay SHOULD name what and how it measures by ontology terms" ;
+    sh:description "An Assay's measurementMethod (what it measures) and measurementTechnique (how, e.g. the detection instrument) SHOULD be ontology terms, for an in vitro assay BAO terms, not text." ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                ?this <http://schema.org/additionalType> "Assay" .
+                ?this a <http://schema.org/Dataset> .
+            }
+        """ ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path schema:measurementMethod ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Assay schema:measurementMethod SHOULD be an ontology term, for an in vitro assay a BAO term, not text: what the assay measures" ;
+        sh:severity sh:Warning ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path schema:measurementTechnique ;
+        sh:nodeKind sh:IRI ;
+        sh:message "Assay schema:measurementTechnique SHOULD be an ontology term, for an in vitro assay a BAO term, not text: how the assay measures, e.g. its detection instrument" ;
+        sh:severity sh:Warning ;
+    ] .

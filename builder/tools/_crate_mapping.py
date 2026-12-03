@@ -89,6 +89,8 @@ _PROTOCOL_ALIASES = ("labprotocol", "protocol")
 # snake_case spelling is the one an agent reaches for; both name the same
 # property, so both are read where the reference is wired.
 _MEASUREMENT_METHOD_ALIASES = ("measurementMethod", "measurement_method")
+# How the Assay measures it, e.g. its detection instrument, wired the same way.
+_MEASUREMENT_TECHNIQUE_ALIASES = ("measurementTechnique", "measurement_technique")
 
 # Fields that hold references to other entities (resolved via the index), not literals.
 _REF_FIELDS = frozenset(
@@ -139,6 +141,8 @@ _REF_FIELDS = frozenset(
         "funder",
         # schema:measurementMethod — the Assay's BAO method DefinedTerm reference.
         "measurementMethod",
+        # schema:measurementTechnique — how it is measured, a BAO DefinedTerm too.
+        "measurementTechnique",
         "aop",
         "organism",
         "anatomy",
@@ -4923,7 +4927,8 @@ def _wire_dataset_aliases(state: CrateState, crate: ROCrate, idx: dict[str, Any]
     * Root (the folded single Investigation) ``funder`` -> Organization ref(s)
       and ``about`` -> the LabProcess it reports on (mirrors the Assay
       ``about``->LabProcess wiring, for the Investigation/root).
-    * Assay ``measurementMethod`` -> a single DefinedTerm reference.
+    * Assay ``measurementMethod`` / ``measurementTechnique`` -> a single DefinedTerm
+      reference each.
     * Assay ``dataFiles`` / ``resources`` -> File references, also attached to the
       assay's ``hasPart`` while KEEPING the root's reference (#532) — both expand
       to schema:hasPart, and the root's copy is what keeps the file in the file
@@ -4958,13 +4963,17 @@ def _wire_dataset_aliases(state: CrateState, crate: ROCrate, idx: dict[str, Any]
         if node is None:
             continue
         method = _first_of(asy.fields, _MEASUREMENT_METHOD_ALIASES)
-        _wire_reference(
-            node,
-            "measurementMethod",
-            method,
-            idx,
-            keep_literal=_is_prose(method),
-        )
+        _wire_reference(node, "measurementMethod", method, idx, keep_literal=_is_prose(method))
+        # ISA types measurementTechnique as text or a described DefinedTerm (a
+        # Violation otherwise), so it references only a term the crate describes;
+        # an IRI no term describes stays the string it was, and a single token
+        # that resolves to nothing is a broken id, not data.
+        technique = _first_of(asy.fields, _MEASUREMENT_TECHNIQUE_ALIASES)
+        term = _resolve_one(idx, technique) if technique not in (None, "") else None
+        if term is not None:
+            node["measurementTechnique"] = term
+        elif isinstance(technique, str) and ("://" in technique or _is_prose(technique)):
+            node["measurementTechnique"] = technique
         for alias in _ASSAY_HASPART_ALIASES:
             for child in _resolve_many(idx, asy.fields.get(alias)):
                 if child is node:
