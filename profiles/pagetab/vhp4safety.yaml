@@ -35,7 +35,6 @@ template: vhp4safety.template.json
 prefixes:
   schema: http://schema.org/
   bioschemas: https://bioschemas.org/
-  aopo: http://aopkb.org/aop_ontology#
   obo: http://purl.obolibrary.org/obo/
 
 submission:
@@ -143,8 +142,10 @@ section:
       query: |
         SELECT DISTINCT ?value ?URL WHERE {
           ?measured schema:mentions ?pathway .
-          ?pathway a aopo:AdverseOutcomePathway ; schema:name ?value .
+          FILTER(STRSTARTS(STR(?pathway), "https://aopwiki.org/aops/"))
+          OPTIONAL { ?pathway schema:name ?name }
           BIND(STR(?pathway) AS ?URL)
+          BIND(COALESCE(?name, ?URL) AS ?value)
         }
       valqual:
         URL: ?URL
@@ -152,8 +153,10 @@ section:
       query: |
         SELECT DISTINCT ?value ?URL WHERE {
           ?measured schema:mentions ?event .
-          ?event a aopo:KeyEvent ; schema:name ?value .
+          FILTER(STRSTARTS(STR(?event), "https://aopwiki.org/events/"))
+          OPTIONAL { ?event schema:name ?name }
           BIND(STR(?event) AS ?URL)
+          BIND(COALESCE(?name, ?URL) AS ?value)
         }
       valqual:
         URL: ?URL

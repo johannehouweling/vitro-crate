@@ -144,6 +144,17 @@ class TestRecordOfTheRealDeposit:
         assert event["value"] == "Inhibition, monocarboxylate transporter 8 (MCT8)"
         assert _qualifier(event, "URL") == "https://aopwiki.org/events/2258"
 
+    def test_a_pathway_the_crate_links_but_does_not_describe_is_listed(self):
+        # A crate may point at AOP-Wiki without describing the pathway or event.
+        document = json.loads(RECORDED.read_text(encoding="utf-8"))
+        linked_only = {"https://aopwiki.org/aops/610", "https://aopwiki.org/events/2258"}
+        document["@graph"] = [e for e in document["@graph"] if e["@id"] not in linked_only]
+        section = pagetab_from_crate(document)["section"]
+        (aop,) = _attributes(section, "AOP")
+        assert _qualifier(aop, "URL") == "https://aopwiki.org/aops/610"
+        (event,) = _attributes(section, "AOP event")
+        assert _qualifier(event, "URL") == "https://aopwiki.org/events/2258"
+
     def test_the_bioassay_is_named(self, recorded_record):
         assert (
             _value(recorded_record["section"], "Bioassay") == "Uptake transporter inhibition assay"
