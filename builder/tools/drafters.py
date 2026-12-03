@@ -27,13 +27,26 @@ def _stated(declared: list[dict[str, str]], key: str, name: str) -> str:
     would be a guess.
     """
     wanted = " ".join(str(name or "").split()).casefold()
-    bare = _bare_orcid if key == "orcid" else _bare_ror
+    bare = {"orcid": _bare_orcid, "ror": _bare_ror}.get(key, lambda value: str(value or "").strip())
     found = {
         bare(each.get(key))
         for each in declared
         if " ".join(str(each.get("name") or "").split()).casefold() == wanted
     } - {""}
     return found.pop() if len(found) == 1 else ""
+
+
+def declared_contact(state: CrateState, name: str) -> dict[str, str]:
+    """The e-mail address and the role the deposit states for exactly *name*.
+
+    The role is the one the person has in this dataset, so it outranks the job
+    title a registry gives; a name the deposit states twice differently gets none.
+    """
+    return {
+        field: stated
+        for field in ("email", "jobTitle")
+        if (stated := _stated(state.metadata.people, field, name))
+    }
 
 
 def _resolve_person_orcid(
@@ -661,6 +674,10 @@ def draft_person(state: CrateState, name: str, hints: dict) -> Entity:
     )
     if orcid_id:
         merged_hints.update(orcid_fields)
+    # What the deposit states for this name outranks a registry's, not the caller's.
+    for field, stated in declared_contact(state, name).items():
+        if not hints.get(field):
+            merged_hints[field] = stated
 
     # Drafting someone the crate already holds AMENDS them. Without this, naming
     # the dataset contact created a second node for a person who was already an

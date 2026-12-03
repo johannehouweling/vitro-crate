@@ -1287,11 +1287,13 @@ def extract_deposit_funding(text: str) -> list[dict[str, str]]:
 # its identifier; DataCite names them in the ``creators`` and ``contributors``
 # FIELDS, where each identifier states its scheme.
 _PEOPLE_SECTIONS = {
-    "author": {"name": "name", "orcid": "orcid"},
+    "author": {"name": "name", "orcid": "orcid", "e-mail": "email", "role": "jobTitle"},
     "organisation": {"name": "name", "rorid": "ror"},
     "organization": {"name": "name", "rorid": "ror"},
 }
 _PEOPLE_FIELDS = {"creators", "contributors"}
+# What an author section states about how to reach the person and what they did.
+_CONTACT_FIELDS = ("email", "jobTitle")
 _PEOPLE_SCHEMES = {"orcid": "orcid", "ror": "ror"}
 
 
@@ -1316,9 +1318,11 @@ def extract_deposit_people(
 
     and a DataCite record as the ``nameIdentifiers`` of its ``creators`` and
     ``contributors`` and the identifiers of their ``affiliation``, an ORCID or a ROR
-    by the scheme stated beside it. Both values are kept verbatim, and nothing else is
-    kept: the same sections hold an e-mail address, a role and a country, and none of
-    them identifies anyone. A contributor is read whatever its role, a funder named
+    by the scheme stated beside it. Both values are kept verbatim. An author section's
+    ``E-mail`` and ``Role`` are kept with them, as ``email`` and ``jobTitle``: the ISA
+    profile asks a Person for both and the deposit states them. Nothing else is kept:
+    an affiliation is a reference into the record and a country is the ROR record's.
+    A contributor is read whatever its role, a funder named
     among them too; the funding statements themselves, a BioStudies ``Funding``
     section or DataCite's ``fundingReferences``, are the funding's
     (:func:`extract_deposit_funding`) and are not read here.
@@ -1333,12 +1337,15 @@ def extract_deposit_people(
     people: list[dict[str, str]] = []
     organisations: list[dict[str, str]] = []
 
-    def _keep(name: Any, key: str, identifier: Any) -> None:
+    def _keep(name: Any, key: str, identifier: Any, contact: dict[str, Any] | None = None) -> None:
         if not (isinstance(name, str) and name.strip()):
             return
         if not (isinstance(identifier, str) and identifier.strip()):
             return
         stated = {"name": name.strip(), key: identifier.strip()}
+        for field, value in (contact or {}).items():
+            if isinstance(value, str) and value.strip():
+                stated[field] = value.strip()
         kept = people if key == "orcid" else organisations
         if stated not in kept:
             kept.append(stated)
@@ -1351,7 +1358,8 @@ def extract_deposit_people(
                 if key:
                     stated.setdefault(key, attribute.get("value"))
         key = "orcid" if "orcid" in names.values() else "ror"
-        _keep(stated.get("name"), key, stated.get(key))
+        contact = {field: stated.get(field) for field in _CONTACT_FIELDS}
+        _keep(stated.get("name"), key, stated.get(key), contact)
 
     def _named(entry: dict[str, Any]) -> None:
         for identifier in entry.get("nameIdentifiers") or []:
