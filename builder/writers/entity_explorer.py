@@ -268,11 +268,40 @@ def _reagents_of(crate: _Crate, processes: set[str]) -> set[str]:
 
 
 def _assay_processes(crate: _Crate, assay_id: str) -> list[str]:
-    """The steps an assay is ``about``, or nothing if *assay_id* names no assay."""
-    for node in crate.inventory("isa")["nodes"]:
-        if node["level"] == "Assay" and node["id"] == assay_id:
-            return list(node.get("processes") or [])
-    return []
+    """The steps an assay is ``about`` and the steps that made its samples (#920).
+
+    ISA lists the steps that make the samples (test-system preparation, exposure)
+    on the Study and the ones that measure them on the Assay, so the second reach
+    the first through the samples they consumed, wherever those steps are listed.
+    Only a sample is followed back, never a data file: another assay's step may
+    share a file, and following it would draw that assay's chain into this lane.
+    Nothing if *assay_id* names no assay.
+    """
+    own = next(
+        (
+            list(node.get("processes") or [])
+            for node in crate.inventory("isa")["nodes"]
+            if node["level"] == "Assay" and node["id"] == assay_id
+        ),
+        [],
+    )
+    inputs: dict[str, list[str]] = {}
+    made_by: dict[str, list[str]] = {}
+    for src, dst, kind in _derivation_edges(crate.nodes):
+        if kind == "object":
+            inputs.setdefault(dst, []).append(src)
+        else:
+            made_by.setdefault(dst, []).append(src)
+    steps, frontier = list(own), list(own)
+    while frontier:
+        for material in inputs.get(frontier.pop(), []):
+            if not {"Sample", "BioSample"} & _types(crate.nodes.get(material, {})):
+                continue
+            for maker in made_by.get(material, []):
+                if maker not in steps:
+                    steps.append(maker)
+                    frontier.append(maker)
+    return steps
 
 
 def _select_assay_lane(crate: _Crate, assay_id: str) -> set[str]:
