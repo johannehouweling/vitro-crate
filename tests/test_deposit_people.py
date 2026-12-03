@@ -76,9 +76,10 @@ class TestExtractDepositPeople:
         )
         assert extract_deposit_people(text) == ([HAMERS], [VU])
 
-    def test_keeps_the_name_and_the_identifier_and_nothing_else(self) -> None:
-        """An author section also holds an e-mail address, a role and an affiliation,
-        and an organisation section a country: none of them identifies anyone."""
+    def test_keeps_an_author_s_e_mail_and_role_beside_the_identifier(self) -> None:
+        """The ISA profile asks a Person for both, and the deposit states them. An
+        affiliation is a reference into the record and a country is the ROR
+        record's, so neither is kept."""
         author = _author(
             Name="Timo Hamers",
             **{"E-mail": "someone@example.org"},
@@ -88,8 +89,9 @@ class TestExtractDepositPeople:
         author["attributes"].append({"name": "affiliation", "value": "o2", "reference": True})
         organisation = _organisation(Name=VU["name"], RORID=VU["ror"], Country="Netherlands")
         found = extract_deposit_people(_descriptor(author, organisation))
-        assert found == ([HAMERS], [VU])
-        assert "someone@example.org" not in json.dumps(found)
+        contact = {"email": "someone@example.org", "jobTitle": "Corresponding author"}
+        assert found == ([{**HAMERS, **contact}], [VU])
+        assert "Netherlands" not in json.dumps(found)
 
     def test_matches_the_names_case_insensitively(self) -> None:
         author = {
@@ -262,7 +264,8 @@ class TestTheSessionKeepsThem:
     def test_they_are_read_at_initialize_beside_the_funding(self, tmp_path: Path) -> None:
         state = _initialised(tmp_path).state
         assert len(state.metadata.people) == 8
-        assert state.metadata.people[0] == DIERICHS
+        contact = {"email": "nathalie.dierichs@rivm.nl", "jobTitle": "Data producer"}
+        assert state.metadata.people[0] == {**DIERICHS, **contact}
         assert state.metadata.organizations == [RIVM, ERASMUS_MC]
         assert state.metadata.funding, "the funding reader still runs beside it"
 
@@ -390,6 +393,23 @@ class TestADraftedPersonTakesTheOrcidTheDepositStates:
         _orcid(monkeypatch, HAMERS_RECORD)
         state = _stating(HAMERS)
         assert draft_person(state, "  timo   HAMERS ", {}).fields.get("orcid") == HAMERS["orcid"]
+
+    def test_the_person_takes_the_e_mail_and_role_the_deposit_states(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _orcid(monkeypatch, HAMERS_RECORD)
+        state = _stating({**HAMERS, "email": "timo@example.org", "jobTitle": "Associate Professor"})
+        draft_person(state, "Timo Hamers", {})
+        (node,) = _typed(_graph(state), "Person")
+        graph = {n["@id"]: n for n in _graph(state)}
+        assert graph[node["contactPoint"]["@id"]]["email"] == "timo@example.org"
+        assert graph[node["jobTitle"]["@id"]]["name"] == "Associate Professor"
+
+    def test_an_e_mail_handed_in_is_kept(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        _orcid(monkeypatch, HAMERS_RECORD)
+        state = _stating({**HAMERS, "email": "timo@example.org"})
+        person = draft_person(state, "Timo Hamers", {"email": "hamers@example.org"})
+        assert person.fields["email"] == "hamers@example.org"
 
     def test_another_name_takes_nothing(self, monkeypatch: pytest.MonkeyPatch) -> None:
         orcid = _orcid(monkeypatch, HAMERS_RECORD)
@@ -615,7 +635,8 @@ MCT8_ARTICLE = "10.1016/j.tiv.2023.105770"
 def _svhps21() -> CrateState:
     """A session that holds what the S-VHPS21 record states for its people."""
     declared = extract_deposit_people(SVHPS21.read_text(encoding="utf-8"))
-    assert declared is not None and SCHOLZE in declared[0]
+    scholze = {**SCHOLZE, "email": "martin.scholze@brunel.ac.uk"}
+    assert declared is not None and scholze in declared[0]
     return _stating(*declared[0])
 
 
@@ -675,6 +696,18 @@ class TestACitationAuthorTakesTheOrcidTheDepositStates:
         status = person.get_field_status("orcid")
         assert status is not None and (status.status, status.source) == ("verified", "lookup")
         assert [n["@id"] for n in _typed(_graph(state), "Person")] == [SCHOLZE_ADDRESS]
+
+    def test_a_citation_author_takes_the_e_mail_the_record_states(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from builder.tools import composites
+
+        orcid = _orcid(monkeypatch, SCHOLZE_RECORD)
+        _publishing(monkeypatch, orcid, SCHOLZE_AUTHOR)
+        state = _svhps21()
+        composites.draft_publication_with_authors(state, MCT8_ARTICLE)
+        (person,) = state.list_entities("Person")
+        assert person.fields["email"] == "martin.scholze@brunel.ac.uk"
 
     def test_the_name_is_compared_whatever_its_case_and_spacing(
         self, monkeypatch: pytest.MonkeyPatch
@@ -777,7 +810,7 @@ class TestACitationAuthorTakesTheOrcidTheDepositStates:
         orcid = _orcid(monkeypatch, {WAGENAARS["orcid"]: ("Fabian", "Wagenaars")})
         _publishing(monkeypatch, orcid, {"givenName": "Fabian", "familyName": "Wagenaars"})
         state = _svhps21()
-        assert WAGENAARS in state.metadata.people
+        assert any(WAGENAARS.items() <= p.items() for p in state.metadata.people)
         root = Entity(entity_id=WAGENAARS_ADDRESS, type="Person")
         root.set_fields_from_dict(
             {

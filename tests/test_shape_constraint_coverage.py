@@ -10,6 +10,7 @@ conforming crate the way that constraint forbids:
 * ``sh:class`` (alone)                       -> point at a node of another type
 * ``sh:in`` / ``sh:or``                      -> an IRI outside the list
 * ``sh:pattern`` on a property               -> a value the pattern refuses
+* ``sh:disjoint``                            -> the value of the property it must differ from
 * ``sh:nodeKind sh:IRI``                     -> text where a term is asked for
 * ``sh:pattern`` on the node itself          -> an @id the pattern refuses
 * ``sh:or`` of patterns on the node          -> per member: an @id in that member's
@@ -93,6 +94,8 @@ class Case:
     # The member of a node-level sh:or this case is about: the namespace an @id
     # starts with, or the name of an identifier scheme.
     member: str = ""
+    # The property a sh:disjoint constraint's values must differ from.
+    other: str = ""
 
     def __str__(self) -> str:
         where = (self.path or "node").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
@@ -119,6 +122,8 @@ def _kind(g: Graph, prop) -> str:
         return "unknown_value"
     if g.value(prop, SH.pattern) is not None:
         return "bad_value"
+    if g.value(prop, SH.disjoint) is not None:
+        return "same_value"
     if g.value(prop, SH.nodeKind) == SH.IRI:
         return "literal"
     return "unsupported"
@@ -247,6 +252,7 @@ def _cases() -> list[Case]:
                     _kind(g, prop),
                     str(path) if isinstance(path, URIRef) else None,
                     target,
+                    other=str(g.value(prop, SH.disjoint) or ""),
                 )
             )
         for rule in g.objects(shape, SH.sparql):
@@ -643,6 +649,10 @@ def _mutate(doc: dict, case: Case) -> str:
     elif case.kind == "bad_value":
         assert keys, f"{case}: the focus node carries no {case.path} to malform"
         node[keys[0]] = "not well-formed!"
+    elif case.kind == "same_value":
+        others = [k for k in _keys_for(doc, case.other) if k in node]
+        assert keys and others, f"{case}: the focus node carries no {case.path} or {case.other}"
+        node[keys[0]] = node[others[0]]
     elif case.kind == "literal":
         assert keys, f"{case}: the focus node carries no {case.path} to write as text"
         node[keys[0]] = "described in words"

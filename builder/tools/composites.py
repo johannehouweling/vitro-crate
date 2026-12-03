@@ -50,6 +50,7 @@ from builder.tools.drafters import (
     _existing_person,
     _make_entity_id,
     _stated,
+    declared_contact,
     draft_assay,
     draft_cell_line_sample,
     draft_investigation,
@@ -1737,6 +1738,8 @@ def _ensure_person_for_orcid(state: CrateState, orcid: str, data: dict) -> Entit
     if job_title:
         fields["jobTitle"] = job_title
     person.set_fields_from_dict(fields, source="lookup")
+    if name:
+        person.set_fields_from_dict(declared_contact(state, name), source="scanner")
     person.set_field_status("orcid", "verified", "lookup")
     return person
 

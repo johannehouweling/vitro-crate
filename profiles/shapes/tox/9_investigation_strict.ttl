@@ -59,6 +59,32 @@ tox:InvestigationMustHaveDescriptors a sh:NodeShape ;
         sh:severity sh:Violation ;
     ] .
 
+# A description that repeats the name meets InvestigationMustHaveDescriptors while
+# saying nothing about the investigation.
+tox:InvestigationDescriptionShouldNotRepeatItsName a sh:NodeShape ;
+    sh:name "The investigation's description SHOULD NOT repeat its name" ;
+    sh:description "The root Investigation's description SHOULD describe it, not repeat its name." ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                ?this a <http://schema.org/Dataset> .
+                ?descriptor <http://schema.org/about> ?this .
+                FILTER(
+                    STRENDS(STR(?descriptor), "ro-crate-metadata.json") ||
+                    STRENDS(STR(?descriptor), "ro-crate-metadata.jsonld")
+                )
+            }
+        """ ;
+    ] ;
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path schema:description ;
+        sh:disjoint schema:name ;
+        sh:message "Investigation schema:description SHOULD describe the investigation, not repeat its schema:name" ;
+        sh:severity sh:Warning ;
+    ] .
+
 # The other tox shapes target entities that may be absent, so a crate with no
 # exposure would pass them vacuously. This shape targets the root, which every crate
 # has, and asks whether anything it reaches along hasPart and about is an exposure.
