@@ -115,7 +115,7 @@ def lookup_aop(aop_id: str) -> dict:
                             ev.get("event_type", ""), ev.get("event_type", "")
                         ),
                         "identifier": str(eid),
-                        "url": f"{_event_url(eid)}.json",
+                        "url": _event_url(eid),
                     }
                 )
 
@@ -145,7 +145,7 @@ def lookup_aop(aop_id: str) -> dict:
                 "@type": "KeyEventRelationship",
                 "name": f"{rel.get('upstream_event', '')} → {rel.get('downstream_event', '')}",
                 "identifier": str(rid),
-                "url": f"{_rel_url(rid)}.json",
+                "url": _rel_url(rid),
             }
             if up is not None:
                 entity["upstream_event"] = {"@id": _event_url(up)}
