@@ -19,4 +19,5 @@
 - [D16: ISA-Tox Specialization via Ontology Terms, Not `@type` Arrays](D16-isa-tox-specialization-via-ontology-terms-not-type-arrays.md)
 - [D17: A step executes its deposited documents, or else its own protocol record](D17-a-step-executes-its-deposited-documents-or-else-its-own-prot.md)
 - [D18: A crate claims the profile its study can meet](D18-a-crate-claims-the-profile-its-study-can-meet.md)
+- [D19: A collection record is generated from the crate](D19-a-collection-record-is-generated-from-the-crate.md)
 - D14 (the entity-graph visualization) is a design, not a decision: see [the report and explorer design](../design/report.md).

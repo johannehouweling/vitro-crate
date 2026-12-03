@@ -185,6 +185,15 @@ uv run python -m main --graph -i /path/to/crate/          # or a ro-crate-metada
 uv run python -m main --graph --view labprocesses -i /path/to/crate/
 ```
 
+**A BioStudies record for a crate.** `--pagetab` writes the crate's PageTab record
+(`<accession>.pagetab.json`, or `--output`) for the VHP4Safety collection, in the layout
+`bsmeta.py` writes, ready for `bsmeta.py submit`. Only what the crate states goes in. Another
+collection is another mapping in `profiles/pagetab/` (`--pagetab <name>`, or a path to one):
+
+```bash
+uv run python -m main --pagetab -i /path/to/crate/
+```
+
 **What ships inside the crate.** Alongside the metadata and your payload, every
 build embeds a **maturity report** (`ro-crate-metadata-maturity.html`): profile
 conformance, FAIR maturity, MIT coverage, reproducibility readiness — and an
@@ -385,6 +394,10 @@ Options:
                          accepted). Every view is a toggle inside the page
       --graph-out PATH   Path for the --graph HTML file (default: a temp file)
       --no-browser       With --graph, write the file but do not open a browser
+      --pagetab [NAME]   Write the crate's BioStudies PageTab record to
+                         <accession>.pagetab.json (or --output). NAME is a
+                         mapping in profiles/pagetab/ or a path to one
+                         (default: vhp4safety). Source as for --graph
   -v, --verbose          Increase verbosity (-v = INFO, -vv = DEBUG)
                             -v: INFO level — normal progress messages
                             -vv: DEBUG level — tool internals, scanner

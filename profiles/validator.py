@@ -184,6 +184,11 @@ def _load_local_contexts() -> dict[str, dict]:
 _LOCAL_CONTEXTS: dict[str, dict] = _load_local_contexts()
 
 
+def bundled_context(url: str) -> dict | None:
+    """The bundled copy of an RO-Crate context document, or None if none ships."""
+    return _LOCAL_CONTEXTS.get(url)
+
+
 def _synthetic_jsonld_response(url: str, payload: dict, status: int = 200):
     """Build a synthetic ``requests.Response`` carrying a JSON-LD ``payload``."""
     import requests

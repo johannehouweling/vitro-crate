@@ -1,0 +1,330 @@
+# The BioStudies PageTab record of a crate, for the VHP4Safety collection.
+#
+# `main.py --pagetab` reads this file (builder/writers/pagetab.py). Everything
+# about VHP4Safety is here: the attribute names, their order, the fixed values
+# and where each value sits in the crate. The code knows only PageTab's shape.
+# Another collection gets its own file beside this one.
+#
+# A block is the submission, its section, or one kind of subsection.
+#   type        the PageTab type
+#   rows        a SPARQL query; one block per result row. ?this is the row's
+#               subject; the other variables are its columns
+#   accno       the block's accession: a fixed text, a ?column, or {query: ...}
+#   attributes  in PageTab order. Each one is
+#     name        the PageTab attribute name
+#     value       a fixed text, or a ?column of the block's row
+#     query       instead of value: a SPARQL query giving one attribute per
+#                 result row, the value in ?value
+#     valqual     qualifier name: a fixed text or a ?column
+#     reference   true when the value is another block's accno
+#   links       {rows, url, attributes} for the section's links
+#
+# The record may use only the block types, attribute names and qualifiers the
+# collection's template uses; a name it lacks stops the writer. The template is
+# a copy of VHP4Safety/biostudies-records template/TEMPLATE.pagetab.json
+# (e3b411f, 2026-11-16).
+#
+# Every query sees ?root, the crate's root dataset, and ?this, the block's own
+# subject. An empty or unbound value is not stated by the crate, so that
+# attribute or qualifier is left out: nothing is filled in.
+#
+# Target shape: VHP4Safety/biostudies-records, template/TEMPLATE.pagetab.json.
+
+template: vhp4safety.template.json
+
+prefixes:
+  schema: http://schema.org/
+  bioschemas: https://bioschemas.org/
+  aopo: http://aopkb.org/aop_ontology#
+  obo: http://purl.obolibrary.org/obo/
+
+submission:
+  type: submission
+  accno:
+    # BioStudies mints the DOI 10.6019/<accession>.
+    query: |
+      SELECT ?value WHERE {
+        ?root schema:identifier ?id .
+        FILTER(REGEX(STR(?id), "S-VHPS[0-9]+$"))
+        BIND(REPLACE(STR(?id), "^.*/", "") AS ?value)
+      }
+  attributes:
+    - name: Template
+      value: VHP4Safety
+    - name: Title
+      query: &title |
+        SELECT ?value WHERE { ?root schema:name ?value }
+    - name: DOI
+      query: |
+        SELECT ?value WHERE {
+          ?root schema:identifier ?id .
+          BIND(STRAFTER(STR(?id), "https://doi.org/") AS ?value)
+        }
+    - name: ReleaseDate
+      # The study's release date. The root's datePublished is the build date.
+      query: &release |
+        SELECT ?value WHERE {
+          OPTIONAL { ?root schema:releaseDate ?released }
+          OPTIONAL {
+            ?root schema:hasPart ?study .
+            ?study schema:additionalType "Study" ; schema:datePublished ?published .
+          }
+          BIND(COALESCE(?released, ?published) AS ?value)
+        } LIMIT 1
+    - name: AttachTo
+      value: VHP4Safety
+
+section:
+  type: Study
+  attributes:
+    - name: Title
+      query: *title
+    - name: ReleaseDate
+      query: *release
+    - name: Description
+      query: |
+        SELECT ?value WHERE { ?root schema:description ?value }
+    - name: Organism
+      query: |
+        SELECT DISTINCT ?value ?TermId ?Ontology WHERE {
+          ?model schema:taxonomicRange ?taxon .
+          OPTIONAL { ?taxon schema:name ?name }
+          BIND(STRAFTER(STR(?taxon), STR(obo:)) AS ?TermId)
+          BIND(STRBEFORE(?TermId, "_") AS ?Ontology)
+          BIND(COALESCE(?name, ?TermId) AS ?value)
+        }
+      valqual: &term
+        Ontology: ?Ontology
+        TermId: ?TermId
+    - name: Organ
+      query: |
+        SELECT DISTINCT ?value ?TermId ?Ontology WHERE {
+          ?characteristic schema:propertyID obo:UBERON_0000062 ; schema:value ?value .
+          OPTIONAL { ?characteristic schema:valueReference ?term }
+          BIND(STRAFTER(STR(?term), STR(obo:)) AS ?TermId)
+          BIND(STRBEFORE(?TermId, "_") AS ?Ontology)
+        }
+      valqual: *term
+    - name: Tissue
+      query: |
+        SELECT DISTINCT ?value ?TermId ?Ontology WHERE {
+          ?characteristic schema:propertyID obo:UBERON_0000479 ; schema:value ?value .
+          OPTIONAL { ?characteristic schema:valueReference ?term }
+          BIND(STRAFTER(STR(?term), STR(obo:)) AS ?TermId)
+          BIND(STRBEFORE(?TermId, "_") AS ?Ontology)
+        }
+      valqual: *term
+    - name: License
+      query: |
+        SELECT ?value ?URL WHERE {
+          ?root schema:license ?licence .
+          FILTER(STRSTARTS(STR(?licence), "http"))
+          OPTIONAL { ?licence schema:name ?name }
+          BIND(STR(?licence) AS ?URL)
+          BIND(COALESCE(?name, ?URL) AS ?value)
+        }
+      valqual:
+        URL: ?URL
+    - name: Bioassay
+      query: |
+        SELECT DISTINCT ?value ?URL ?TermId ?Ontology WHERE {
+          ?assay schema:additionalType "Assay" ; schema:measurementTechnique ?technique .
+          OPTIONAL { ?technique schema:name ?name }
+          BIND(COALESCE(?name, STR(?technique)) AS ?value)
+          BIND(IF(isIRI(?technique), STR(?technique), "") AS ?URL)
+          BIND(STRAFTER(STR(?technique), STR(obo:)) AS ?TermId)
+          BIND(STRBEFORE(?TermId, "_") AS ?Ontology)
+        }
+      valqual:
+        URL: ?URL
+        Ontology: ?Ontology
+        TermId: ?TermId
+    - name: AOP
+      query: |
+        SELECT DISTINCT ?value ?URL WHERE {
+          ?measured schema:mentions ?pathway .
+          ?pathway a aopo:AdverseOutcomePathway ; schema:name ?value .
+          BIND(STR(?pathway) AS ?URL)
+        }
+      valqual:
+        URL: ?URL
+    - name: AOP event
+      query: |
+        SELECT DISTINCT ?value ?URL WHERE {
+          ?measured schema:mentions ?event .
+          ?event a aopo:KeyEvent ; schema:name ?value .
+          BIND(STR(?event) AS ?URL)
+        }
+      valqual:
+        URL: ?URL
+  links:
+    rows: |
+      SELECT ?url WHERE {
+        ?root schema:url ?page .
+        FILTER(STRSTARTS(STR(?page), "https://platform.vhp4safety.nl/casestudies/"))
+        BIND(STR(?page) AS ?url)
+      }
+    url: ?url
+    attributes:
+      - name: Description
+        value: VHP4Safety Case Studies
+
+  subsections:
+    - type: author
+      # The corresponding author first, then by name: JSON-LD keeps no order.
+      rows: |
+        SELECT ?this ?Name ?ORCID WHERE {
+          ?root schema:author ?this .
+          ?this a schema:Person ; schema:name ?Name .
+          OPTIONAL { ?root schema:creator ?this . BIND(true AS ?corresponding) }
+          BIND(STRAFTER(STR(?this), "https://orcid.org/") AS ?ORCID)
+        } ORDER BY DESC(BOUND(?corresponding)) ?Name
+      attributes:
+        - name: Name
+          value: ?Name
+        - name: E-mail
+          query: |
+            SELECT ?value WHERE { ?this schema:contactPoint ?contact . ?contact schema:email ?value }
+        - name: ORCID
+          value: ?ORCID
+        - name: Role
+          query: |
+            SELECT ?value WHERE {
+              ?this schema:jobTitle ?title .
+              OPTIONAL { ?title schema:name ?name }
+              BIND(COALESCE(?name, STR(?title)) AS ?value)
+            }
+        - name: affiliation
+          reference: true
+          query: |
+            SELECT ?value WHERE {
+              ?this schema:affiliation ?organisation .
+              BIND(CONCAT("org-", SUBSTR(MD5(STR(?organisation)), 1, 8)) AS ?value)
+            }
+
+    - type: organisation
+      # The authors' organisations. The accno is the one their affiliations name.
+      rows: |
+        SELECT DISTINCT ?this ?accno ?Name ?RORID ?Country WHERE {
+          ?root schema:author ?person .
+          ?person schema:affiliation ?this .
+          ?this schema:name ?Name .
+          OPTIONAL {
+            ?this schema:address ?address .
+            OPTIONAL { ?address schema:name ?country }
+            OPTIONAL { ?address schema:addressCountry ?code }
+          }
+          BIND(CONCAT("org-", SUBSTR(MD5(STR(?this)), 1, 8)) AS ?accno)
+          BIND(STRAFTER(STR(?this), "https://ror.org/") AS ?RORID)
+          BIND(COALESCE(?country, ?code) AS ?Country)
+        } ORDER BY ?Name
+      accno: ?accno
+      attributes:
+        - name: Name
+          value: ?Name
+        - name: RORID
+          value: ?RORID
+        - name: Country
+          value: ?Country
+
+    - type: Funding
+      rows: |
+        SELECT ?this ?Agency ?Grant_id WHERE {
+          ?root schema:funding ?this .
+          OPTIONAL { ?this schema:funder ?funder . ?funder schema:name ?Agency }
+          OPTIONAL { ?this schema:identifier ?Grant_id }
+        }
+      attributes:
+        - name: Agency
+          value: ?Agency
+        - name: Grant_id
+          value: ?Grant_id
+
+    - type: Biological model information
+      # A cell line: a sample typed NCIT "cell line". The samples a step
+      # produces are typed otherwise.
+      rows: |
+        SELECT ?this ?Cell_line ?URL WHERE {
+          ?this a bioschemas:BioSample ; schema:sampleType obo:NCIT_C16403 ; schema:name ?Cell_line .
+          OPTIONAL { ?this schema:url ?page }
+          BIND(STR(?page) AS ?URL)
+        } ORDER BY ?Cell_line
+      attributes:
+        - name: Cell line
+          value: ?Cell_line
+        - name: RRID
+          query: |
+            SELECT ?value WHERE { ?this schema:identifier ?value FILTER(STRSTARTS(STR(?value), "CVCL_")) }
+          valqual:
+            URL: ?URL
+
+    - type: Chemical information
+      rows: |
+        SELECT ?this ?Chemical ?SMILES WHERE {
+          ?this a bioschemas:MolecularEntity ; schema:name ?Chemical .
+          OPTIONAL { ?this schema:smiles ?SMILES }
+        } ORDER BY ?Chemical
+      attributes:
+        - name: Chemical
+          value: ?Chemical
+        - name: CID
+          query: |
+            SELECT ?value ?URL WHERE {
+              ?this schema:identifier ?id .
+              ?id schema:name "PubChem CID" ; schema:value ?value .
+              OPTIONAL { ?id schema:propertyID ?namespace }
+              BIND(CONCAT(STR(?namespace), "/", STR(?value)) AS ?URL)
+            }
+          valqual:
+            URL: ?URL
+        - name: CAS
+          query: |
+            SELECT ?value ?URL WHERE {
+              ?this schema:identifier ?id .
+              ?id schema:name "CAS" ; schema:value ?value .
+              OPTIONAL { ?id schema:propertyID ?namespace }
+              BIND(CONCAT(STR(?namespace), "/", STR(?value)) AS ?URL)
+            }
+        - name: SMILES
+          value: ?SMILES
+        - name: CompoundCloudID
+          query: |
+            SELECT ?value ?URL WHERE {
+              ?this schema:identifier ?id .
+              ?id schema:name "Compound Wiki" ; schema:value ?value .
+              OPTIONAL { ?id schema:propertyID ?namespace }
+              BIND(CONCAT(STR(?namespace), "/", STR(?value)) AS ?URL)
+            }
+          valqual:
+            URL: ?URL
+
+    - type: Publication
+      rows: |
+        SELECT ?this ?Title ?Year ?Volume ?Type ?Issn ?DOI WHERE {
+          ?root schema:citation ?this .
+          ?this a schema:ScholarlyArticle .
+          OPTIONAL { ?this schema:name ?Title }
+          OPTIONAL { ?this schema:datePublished ?published }
+          OPTIONAL { ?this schema:additionalType ?kind }
+          OPTIONAL {
+            ?this schema:isPartOf ?volume .
+            ?volume schema:volumeNumber ?Volume .
+            OPTIONAL { ?volume schema:isPartOf ?journal . ?journal schema:issn ?Issn }
+          }
+          BIND(SUBSTR(STR(?published), 1, 4) AS ?Year)
+          BIND(REPLACE(STR(?kind), "-", " ") AS ?Type)
+          BIND(STRAFTER(STR(?this), "https://doi.org/") AS ?DOI)
+        } ORDER BY ?Title
+      attributes:
+        - name: Title
+          value: ?Title
+        - name: Year
+          value: ?Year
+        - name: Volume
+          value: ?Volume
+        - name: Type
+          value: ?Type
+        - name: Issn
+          value: ?Issn
+        - name: DOI
+          value: ?DOI
