@@ -215,6 +215,17 @@ class TestRootName:
         crate = assemble_crate(state, output_dir=None, materialize_payload=False)
         assert crate.root_dataset["name"] == "Explicit session title"
 
+    def test_a_titled_session_takes_its_description_from_the_study(self):
+        """A session title fills the name only: the description is the study's,
+        not the title repeated."""
+        state = CrateState()
+        state.metadata.title = "Exposure matters"
+        study = _ent("study_1", "Study", name="Exposure", description="How exposure shapes it.")
+        state.add_entity(study)
+        crate = assemble_crate(state, output_dir=None, materialize_payload=False)
+        assert crate.root_dataset["name"] == "Exposure matters"
+        assert crate.root_dataset["description"] == "How exposure shapes it."
+
     def test_written_preview_title_is_not_untitled(self):
         """The on-disk ro-crate-preview.html <title> reflects the root name (#272)."""
         state = CrateState()

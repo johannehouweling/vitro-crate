@@ -90,17 +90,23 @@ def _apply_root_name(crate: ROCrate, state: CrateState) -> None:
 
     A session-level title (``state.metadata.title``) still wins: it is applied
     earlier in assembly, so the root name is already non-placeholder and is left
-    untouched. The derivation is deterministic from state, so the graph hash is
-    unaffected.
+    untouched. The description is not: one that only repeats the name is replaced
+    by the Investigation's or Study's own. The derivation is deterministic from
+    state, so the graph hash is unaffected.
     """
     current = crate.root_dataset.get("name")
     if isinstance(current, str) and current.strip() and current != _PLACEHOLDER_ROOT_NAME:
-        return  # An explicit session title (or folded Investigation name) already set it.
-
-    name = (
-        _first_named(state, "Investigation") or _first_named(state, "Study") or _DEFAULT_ROOT_NAME
-    )
-    crate.root_dataset["name"] = name
+        # An explicit session title (or folded Investigation name) already set the
+        # name. The description is still refreshed below: a title alone leaves it
+        # repeating the title.
+        name = current
+    else:
+        name = (
+            _first_named(state, "Investigation")
+            or _first_named(state, "Study")
+            or _DEFAULT_ROOT_NAME
+        )
+        crate.root_dataset["name"] = name
 
     current_desc = crate.root_dataset.get("description")
     # The placeholder description mirrors the (placeholder) name or is the generic
