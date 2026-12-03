@@ -67,6 +67,7 @@ or Cellosaurus address, a DOI, an ontology term) must have the form the
 |---|---|
 | Watch a running build | `uv run python -m main --dashboard` |
 | Explore an existing crate | `uv run python -m main --graph -i path/to/crate` |
+| Write a crate's BioStudies record | `uv run python -m main --pagetab -i path/to/crate` |
 | Show the configuration | `uv run python -m main --show-config` |
 
 - [docs/reference.md](docs/reference.md): every option, environment variable and

@@ -339,6 +339,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="With --graph, write the file but do not open a browser",
     )
+    parser.add_argument(
+        "--pagetab",
+        nargs="?",
+        const="vhp4safety",
+        default=None,
+        metavar="COLLECTION",
+        help="Write the crate's BioStudies PageTab record to <accession>.pagetab.json "
+        "(or --output). COLLECTION names a mapping in profiles/pagetab/ or a path "
+        "to one (default: vhp4safety). Source as for --graph. Needs no LLM config.",
+    )
     args = parser.parse_args(argv)
     # --smoke-test IMPLIES --interactive rather than requiring it. Its whole job is
     # to drive the interactive build unattended, and a batch run never prompts — so
@@ -565,6 +575,33 @@ def _run_unattended(engine: AgentEngine, args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_pagetab(args: argparse.Namespace) -> int:
+    """Write the crate's BioStudies PageTab record. 0 on success, 1 otherwise."""
+    from builder.writers.pagetab import MAPPINGS, dumps, pagetab_from_crate
+
+    source = _resolve_graph_source(args)
+    if source is None:
+        print(
+            "No crate found. Provide --input <crate-or-metadata.json>, "
+            "or --resume <session_id> (a built session), and try again.",
+            file=sys.stderr,
+        )
+        return 1
+    mapping = Path(args.pagetab)
+    if not mapping.is_file():
+        mapping = MAPPINGS / f"{args.pagetab}.yaml"
+    try:
+        record = pagetab_from_crate(source, mapping)
+    except (OSError, ValueError) as exc:
+        print(f"No PageTab record written: {exc}", file=sys.stderr)
+        return 1
+    name = f"{record.get('accno', 'record')}.pagetab.json"
+    out_path = Path(args.output) if args.output else Path(name)
+    out_path.write_text(dumps(record), encoding="utf-8")
+    print(f"PageTab record written to {out_path}", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Main entry point for the builder CLI.
 
@@ -623,6 +660,9 @@ def main(argv: list[str] | None = None) -> int:
     # Graph mode — render the provenance DAG as Mermaid (no LLM config needed)
     if args.graph:
         return _run_graph(args)
+
+    if args.pagetab:
+        return _run_pagetab(args)
 
     # Ensure config is loaded before creating the engine
     if args.interactive or args.unattended:

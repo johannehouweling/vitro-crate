@@ -1,0 +1,2918 @@
+{
+    "@context": [
+        "https://w3id.org/ro/crate/1.2/context",
+        {
+            "@vocab": "http://schema.org/",
+            "AdverseOutcomePathway": "http://aopkb.org/aop_ontology#AdverseOutcomePathway",
+            "BioChemEntity": "https://bioschemas.org/BioChemEntity",
+            "BioSample": "https://bioschemas.org/BioSample",
+            "ChemicalSubstance": "https://bioschemas.org/ChemicalSubstance",
+            "CreativeWork": "http://schema.org/CreativeWork",
+            "Dataset": "http://schema.org/Dataset",
+            "DefinedTerm": "http://schema.org/DefinedTerm",
+            "DetectionInstrument": "http://www.bioassayontology.org/bao#BAO_0000697",
+            "File": "http://schema.org/MediaObject",
+            "KeyEvent": "http://aopkb.org/aop_ontology#KeyEvent",
+            "KeyEventRelationship": "http://aopkb.org/aop_ontology#KeyEventRelationship",
+            "LabProcess": "https://bioschemas.org/LabProcess",
+            "LabProtocol": "https://bioschemas.org/LabProtocol",
+            "MolecularEntity": "https://bioschemas.org/MolecularEntity",
+            "Organization": "http://schema.org/Organization",
+            "Person": "http://schema.org/Person",
+            "PropertyValue": "http://schema.org/PropertyValue",
+            "Sample": "https://bioschemas.org/Sample",
+            "ScholarlyArticle": "http://schema.org/ScholarlyArticle",
+            "UO": "http://purl.obolibrary.org/obo/UO_",
+            "about": "http://schema.org/about",
+            "accession": "http://schema.org/identifier",
+            "additionalProperty": "http://schema.org/additionalProperty",
+            "additionalType": "http://schema.org/additionalType",
+            "alternative": "http://purl.org/dc/terms/alternative",
+            "anatomicalStructure": "https://bioschemas.org/properties/anatomicalStructure",
+            "anatomy": "http://schema.org/mentions",
+            "aop": "http://schema.org/mentions",
+            "aopWikiStressorId": "http://schema.org/identifier",
+            "assays": "http://schema.org/hasPart",
+            "author": "http://schema.org/author",
+            "biologicalModels": "http://schema.org/mentions",
+            "biologicalOrganization": "http://schema.org/taxonomicRange",
+            "bioschemas": "https://bioschemas.org/",
+            "cas": "http://schema.org/identifier",
+            "catalog number": "http://purl.obolibrary.org/obo/NCIT_C99286",
+            "cellType": "https://bioschemas.org/properties/cellType",
+            "chebiId": "http://schema.org/identifier",
+            "chemblId": "http://schema.org/identifier",
+            "chemicals": "http://schema.org/mentions",
+            "citation": "http://schema.org/citation",
+            "columns": "http://www.w3.org/ns/csvw#column",
+            "computationalTool": "https://bioschemas.org/properties/computationalTool",
+            "created": "http://purl.org/dc/terms/created",
+            "creator": "http://schema.org/creator",
+            "creditText": "http://schema.org/creditText",
+            "csvw": "http://www.w3.org/ns/csvw#",
+            "curie": "http://www.w3.org/2004/02/skos/core#notation",
+            "dataFiles": "http://schema.org/hasPart",
+            "datatype": "http://www.w3.org/ns/csvw#datatype",
+            "dateCreated": "http://schema.org/dateCreated",
+            "dateModified": "http://schema.org/dateModified",
+            "datePublished": "http://schema.org/datePublished",
+            "derivesFrom": "http://schema.org/isBasedOn",
+            "description": "http://schema.org/description",
+            "downstream_event": "http://aopkb.org/aop_ontology#has_downstream_key_event",
+            "dsstoxId": "http://schema.org/identifier",
+            "ecNumber": "http://schema.org/identifier",
+            "echaInfocardId": "http://schema.org/identifier",
+            "eventType": "http://aopkb.org/aop_ontology#has_key_event_type",
+            "executesLabProtocol": "https://bioschemas.org/properties/executesLabProtocol",
+            "factorValue": "https://bioschemas.org/properties/factorValue",
+            "formula": "http://schema.org/molecularFormula",
+            "funder": "http://schema.org/funder",
+            "hasPart": "http://schema.org/hasPart",
+            "has_adverse_outcome": "http://aopkb.org/aop_ontology#has_adverse_outcome",
+            "has_key_event": "http://aopkb.org/aop_ontology#has_key_event",
+            "has_key_event_relationship": "http://aopkb.org/aop_ontology#has_key_event_relationship",
+            "has_molecular_initiating_event": "http://aopkb.org/aop_ontology#has_molecular_initiating_event",
+            "identifier": "http://schema.org/identifier",
+            "inchi": "http://schema.org/inChI",
+            "inchikey": "http://schema.org/inChIKey",
+            "input": "http://schema.org/object",
+            "intendedUse": "https://bioschemas.org/properties/intendedUse",
+            "iupacName": "http://schema.org/iupacName",
+            "journal": "http://purl.org/dc/terms/isPartOf",
+            "keggId": "http://schema.org/identifier",
+            "keyEvent": "http://schema.org/mentions",
+            "labEquipment": "https://bioschemas.org/properties/labEquipment",
+            "labProcess": "https://bioschemas.org/properties/labProcess",
+            "labProcesses": "http://schema.org/about",
+            "label": "http://www.w3.org/2000/01/rdf-schema#label",
+            "license": "http://schema.org/license",
+            "mass": "http://schema.org/molecularWeight",
+            "measurementMethod": "http://schema.org/measurementMethod",
+            "measurementTechnique": "http://schema.org/measurementTechnique",
+            "modified": "http://purl.org/dc/terms/modified",
+            "name": "http://schema.org/name",
+            "object": "http://schema.org/object",
+            "oboId": "http://www.geneontology.org/formats/oboInOwl#id",
+            "ontologyName": "http://purl.org/dc/terms/isPartOf",
+            "organism": "http://schema.org/mentions",
+            "output": "http://schema.org/result",
+            "page": "http://schema.org/pagination",
+            "parameter": "http://schema.org/additionalProperty",
+            "parameterValue": "https://bioschemas.org/properties/parameterValue",
+            "processSequence": "https://bioschemas.org/properties/processSequence",
+            "propertyID": "http://schema.org/propertyID",
+            "propertyUrl": "http://www.w3.org/ns/csvw#propertyUrl",
+            "protocols": "http://schema.org/hasPart",
+            "pubchemCid": "http://schema.org/identifier",
+            "publisher": "http://schema.org/publisher",
+            "reagent": "https://bioschemas.org/properties/reagent",
+            "releaseDate": "http://schema.org/releaseDate",
+            "resources": "http://schema.org/hasPart",
+            "result": "http://schema.org/result",
+            "sameAs": "http://schema.org/sameAs",
+            "sampleType": "http://schema.org/sampleType",
+            "schema": "http://schema.org/",
+            "sex": "https://bioschemas.org/properties/sex",
+            "shortForm": "http://www.geneontology.org/formats/oboInOwl#shorthand",
+            "short_name": "http://schema.org/alternateName",
+            "smiles": "http://schema.org/smiles",
+            "species": "http://schema.org/taxonomicRange",
+            "studies": "http://schema.org/hasPart",
+            "subclassOf": "http://www.w3.org/2000/01/rdf-schema#subClassOf",
+            "synonym": "http://schema.org/alternateName",
+            "tableSchema": "http://www.w3.org/ns/csvw#tableSchema",
+            "taxonomicRange": "http://schema.org/taxonomicRange",
+            "titles": "http://www.w3.org/ns/csvw#title",
+            "unitText": "http://schema.org/unitText",
+            "upstream_event": "http://aopkb.org/aop_ontology#has_upstream_key_event",
+            "value": "http://schema.org/value",
+            "valueUrl": "http://www.w3.org/ns/csvw#valueUrl",
+            "wikibaseId": "http://schema.org/identifier"
+        }
+    ],
+    "@graph": [
+        {
+            "@id": "./",
+            "@type": "Dataset",
+            "additionalProperty": {
+                "@id": "#param_grant_id_ed2134c167"
+            },
+            "additionalType": "Investigation",
+            "author": [
+                {
+                    "@id": "https://orcid.org/0000-0003-4766-7358"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0002-5733-3290"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0002-9569-7562"
+                },
+                {
+                    "@id": "https://orcid.org/0009-0004-3506-9400"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0001-7298-844X"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0003-2050-0961"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0002-9187-9078"
+                }
+            ],
+            "citation": {
+                "@id": "https://doi.org/10.1016/j.tiv.2023.105770"
+            },
+            "conformsTo": [
+                {
+                    "@id": "https://github.com/nfdi4plants/isa-ro-crate-profile"
+                },
+                {
+                    "@id": "https://w3id.org/ro/crate/isa-tox/1.0"
+                }
+            ],
+            "contactPoint": {
+                "@id": "https://orcid.org/0000-0003-4766-7358"
+            },
+            "contributor": [
+                {
+                    "@id": "https://ror.org/04pp8hn57"
+                },
+                {
+                    "@id": "https://ror.org/008xxew50"
+                },
+                {
+                    "@id": "https://ror.org/00dn4t376"
+                }
+            ],
+            "creator": {
+                "@id": "https://orcid.org/0000-0003-4766-7358"
+            },
+            "datePublished": "2026-12-02T22:52:12+00:00",
+            "description": "VHP4Safety in vitro toxicology dataset for screening chemicals that inhibit T3 uptake by MCT8 in MDCK1-MCT8 cells.",
+            "funder": {
+                "@id": "https://ror.org/00k4n6c32"
+            },
+            "funding": {
+                "@id": "https://doi.org/10.3030/825161"
+            },
+            "hasPart": [
+                {
+                    "@id": "Assay_MCT8-MDCK1/README.txt"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.prism"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG.prism"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Assay-metadata-MCT8-MDCK1-v1.1.xlsx"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Study%20wide%20processed%20data/Data%20for%20statistical%20analysis/Krebs%20et%20al%20%282018%29%20-%20Normalization%20of%20Data%20for%20Viability%20and%20Relative%20Cell%20Function%20Curves%20%28ALTEX%29.pdf"
+                },
+                {
+                    "@id": "S-VHPS21.json"
+                },
+                {
+                    "@id": "#Study_study_mct8_mdck1_assay_study"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/"
+                },
+                {
+                    "@id": "data/LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_condition_table.csv"
+                },
+                {
+                    "@id": "ro-crate-metadata-maturity.html"
+                }
+            ],
+            "identifier": "https://doi.org/10.6019/S-VHPS21",
+            "license": {
+                "@id": "https://creativecommons.org/licenses/by/4.0/legalcode"
+            },
+            "mentions": {
+                "@id": "#vitro-crate_run"
+            },
+            "name": "Inhibition of MCT8-mediated cellular uptake of triiodothyronine in an overexpressing cell model",
+            "publisher": {
+                "@id": "https://orcid.org/0000-0003-4766-7358"
+            },
+            "releaseDate": "2025-11-10",
+            "url": "https://platform.vhp4safety.nl/casestudies/thyroid"
+        },
+        {
+            "@id": "ro-crate-metadata.json",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "conformsTo": {
+                "@id": "https://w3id.org/ro/crate/1.2"
+            }
+        },
+        {
+            "@id": "https://creativecommons.org/licenses/by/4.0/legalcode",
+            "@type": "CreativeWork",
+            "description": "Creative Commons Attribution 4.0 International. Full terms: https://creativecommons.org/licenses/by/4.0/legalcode",
+            "name": "Creative Commons Attribution 4.0 International"
+        },
+        {
+            "@id": "https://github.com/nfdi4plants/isa-ro-crate-profile",
+            "@type": [
+                "CreativeWork",
+                "Profile"
+            ],
+            "name": "ISA RO-Crate Profile"
+        },
+        {
+            "@id": "https://w3id.org/ro/crate/isa-tox/1.0",
+            "@type": [
+                "CreativeWork",
+                "Profile"
+            ],
+            "name": "ISA-Tox RO-Crate Profile",
+            "version": "1.1.0"
+        },
+        {
+            "@id": "https://ror.org/00k4n6c32",
+            "@type": "Organization",
+            "address": {
+                "@id": "#address_BE"
+            },
+            "name": "European Commission",
+            "url": "https://commission.europa.eu"
+        },
+        {
+            "@id": "#address_BE",
+            "@type": "PostalAddress",
+            "addressCountry": "BE",
+            "name": "Belgium"
+        },
+        {
+            "@id": "https://ror.org/04pp8hn57",
+            "@type": "Organization",
+            "address": {
+                "@id": "#address_NL"
+            },
+            "name": "Utrecht University",
+            "url": "https://www.uu.nl"
+        },
+        {
+            "@id": "#address_NL",
+            "@type": "PostalAddress",
+            "addressCountry": "NL",
+            "name": "The Netherlands"
+        },
+        {
+            "@id": "https://ror.org/008xxew50",
+            "@type": "Organization",
+            "address": {
+                "@id": "#address_NL"
+            },
+            "name": "Vrije Universiteit Amsterdam",
+            "url": "https://vu.nl/"
+        },
+        {
+            "@id": "https://ror.org/00dn4t376",
+            "@type": "Organization",
+            "address": {
+                "@id": "#address_GB"
+            },
+            "name": "Brunel University of London",
+            "url": "https://www.brunel.ac.uk"
+        },
+        {
+            "@id": "#address_GB",
+            "@type": "PostalAddress",
+            "addressCountry": "GB",
+            "name": "United Kingdom"
+        },
+        {
+            "@id": "https://ror.org/001w7jn25",
+            "@type": "Organization",
+            "address": {
+                "@id": "#address_DE"
+            },
+            "name": "Charité – Universitätsmedizin Berlin",
+            "url": "https://www.charite.de"
+        },
+        {
+            "@id": "#address_DE",
+            "@type": "PostalAddress",
+            "addressCountry": "DE",
+            "name": "Germany"
+        },
+        {
+            "@id": "https://orcid.org/0000-0003-4766-7358",
+            "@type": "Person",
+            "affiliation": {
+                "@id": "https://ror.org/04pp8hn57"
+            },
+            "contactPoint": {
+                "@id": "#contact_F.M.A.Wagenaars_uu.nl"
+            },
+            "familyName": "Wagenaars",
+            "givenName": "Fabian",
+            "identifier": {
+                "@id": "#param_ORCID_241def7f8f"
+            },
+            "jobTitle": {
+                "@id": "#jobTitle_Corresponding_author"
+            },
+            "name": "Fabian Wagenaars",
+            "url": "https://orcid.org/0000-0003-4766-7358",
+            "worksFor": "org_utrecht_university"
+        },
+        {
+            "@id": "#contact_F.M.A.Wagenaars_uu.nl",
+            "@type": "ContactPoint",
+            "contactType": "correspondence",
+            "email": "F.M.A.Wagenaars@uu.nl"
+        },
+        {
+            "@id": "#param_ORCID_241def7f8f",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0000-0003-4766-7358"
+        },
+        {
+            "@id": "#jobTitle_Corresponding_author",
+            "@type": "DefinedTerm",
+            "name": "Corresponding author"
+        },
+        {
+            "@id": "https://orcid.org/0000-0002-5733-3290",
+            "@type": "Person",
+            "affiliation": {
+                "@id": "https://ror.org/008xxew50"
+            },
+            "contactPoint": {
+                "@id": "#contact_timo.hamers_vu.nl"
+            },
+            "familyName": "Hamers",
+            "givenName": "Timo",
+            "identifier": {
+                "@id": "#param_ORCID_34e53d6af9"
+            },
+            "jobTitle": {
+                "@id": "#jobTitle_Associate_Professor"
+            },
+            "name": "Timo Hamers",
+            "url": "https://orcid.org/0000-0002-5733-3290",
+            "worksFor": "org_vrije_universiteit_amsterdam"
+        },
+        {
+            "@id": "#contact_timo.hamers_vu.nl",
+            "@type": "ContactPoint",
+            "contactType": "correspondence",
+            "email": "timo.hamers@vu.nl"
+        },
+        {
+            "@id": "#param_ORCID_34e53d6af9",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0000-0002-5733-3290"
+        },
+        {
+            "@id": "#jobTitle_Associate_Professor",
+            "@type": "DefinedTerm",
+            "name": "Associate Professor"
+        },
+        {
+            "@id": "https://orcid.org/0000-0002-9569-7562",
+            "@type": "Person",
+            "affiliation": {
+                "@id": "https://ror.org/00dn4t376"
+            },
+            "contactPoint": {
+                "@id": "#contact_martin.scholze_brunel.ac.uk"
+            },
+            "familyName": "Scholze",
+            "givenName": "Martin",
+            "identifier": {
+                "@id": "#param_ORCID_d9fa40a7e0"
+            },
+            "name": "Martin Scholze",
+            "url": "https://orcid.org/0000-0002-9569-7562",
+            "worksFor": "org_brunel_university_of_london"
+        },
+        {
+            "@id": "#contact_martin.scholze_brunel.ac.uk",
+            "@type": "ContactPoint",
+            "contactType": "correspondence",
+            "email": "martin.scholze@brunel.ac.uk"
+        },
+        {
+            "@id": "#param_ORCID_d9fa40a7e0",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0000-0002-9569-7562"
+        },
+        {
+            "@id": "https://orcid.org/0009-0004-3506-9400",
+            "@type": "Person",
+            "affiliation": {
+                "@id": "https://ror.org/008xxew50"
+            },
+            "familyName": "Cenijn",
+            "givenName": "Peter",
+            "identifier": {
+                "@id": "#param_ORCID_5fdeb46bd9"
+            },
+            "name": "Peter Cenijn"
+        },
+        {
+            "@id": "#param_ORCID_5fdeb46bd9",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0009-0004-3506-9400"
+        },
+        {
+            "@id": "https://orcid.org/0000-0001-7298-844X",
+            "@type": "Person",
+            "affiliation": {
+                "@id": "https://ror.org/001w7jn25"
+            },
+            "familyName": "Frädrich",
+            "givenName": "Caroline",
+            "identifier": {
+                "@id": "#param_ORCID_450abc15b0"
+            },
+            "jobTitle": {
+                "@id": "#jobTitle_Phd_candidate"
+            },
+            "name": "Caroline Frädrich"
+        },
+        {
+            "@id": "#param_ORCID_450abc15b0",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0000-0001-7298-844X"
+        },
+        {
+            "@id": "#jobTitle_Phd_candidate",
+            "@type": "DefinedTerm",
+            "name": "Phd candidate"
+        },
+        {
+            "@id": "https://orcid.org/0000-0003-2050-0961",
+            "@type": "Person",
+            "familyName": "Renko",
+            "givenName": "Kostja",
+            "identifier": {
+                "@id": "#param_ORCID_6725b50bf5"
+            },
+            "name": "Kostja Renko"
+        },
+        {
+            "@id": "#param_ORCID_6725b50bf5",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0000-0003-2050-0961"
+        },
+        {
+            "@id": "https://orcid.org/0000-0002-9187-9078",
+            "@type": "Person",
+            "affiliation": {
+                "@id": "https://ror.org/001w7jn25"
+            },
+            "familyName": "Köhrle",
+            "givenName": "Josef",
+            "identifier": {
+                "@id": "#param_ORCID_35fe8426f8"
+            },
+            "jobTitle": {
+                "@id": "#jobTitle_Seniorprofessor"
+            },
+            "name": "Josef Köhrle"
+        },
+        {
+            "@id": "#param_ORCID_35fe8426f8",
+            "@type": "PropertyValue",
+            "name": "ORCID",
+            "propertyID": {
+                "@id": "https://orcid.org"
+            },
+            "value": "0000-0002-9187-9078"
+        },
+        {
+            "@id": "#jobTitle_Seniorprofessor",
+            "@type": "DefinedTerm",
+            "name": "Seniorprofessor"
+        },
+        {
+            "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6456015",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C26H33FN4O7",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_4d7a95abcf"
+                },
+                {
+                    "@id": "#param_PubChem_CID_793d0dae97"
+                },
+                {
+                    "@id": "#param_DTXSID_0485c97fbd"
+                }
+            ],
+            "inchi": "InChI=1S/C22H27FN4O2.C4H6O5/c1-5-27(6-2)10-9-24-22(29)20-13(3)19(25-14(20)4)12-17-16-11-15(23)7-8-18(16)26-21(17)28;5-2(4(8)9)1-3(6)7/h7-8,11-12,25H,5-6,9-10H2,1-4H3,(H,24,29)(H,26,28);2,5H,1H2,(H,6,7)(H,8,9)/b17-12-;/t;2-/m.0/s1",
+            "inchikey": "LBWFXVZLPYTWQI-IPOVEDGCSA-N",
+            "mass": "532.6",
+            "name": "Sunitinib malate",
+            "smiles": "CCN(CC)CCNC(=O)C1=C(NC(=C1C)/C=C\\2/C3=C(C=CC(=C3)F)NC2=O)C.C([C@@H](C(=O)O)O)C(=O)O"
+        },
+        {
+            "@id": "#param_CAS_4d7a95abcf",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "341031-54-7"
+        },
+        {
+            "@id": "#param_PubChem_CID_793d0dae97",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "6456015"
+        },
+        {
+            "@id": "#param_DTXSID_0485c97fbd",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID4046492"
+        },
+        {
+            "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/2995",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C18H22N2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_3d86f4800c"
+                },
+                {
+                    "@id": "#param_PubChem_CID_956829591b"
+                },
+                {
+                    "@id": "#param_DTXSID_8856d3e129"
+                }
+            ],
+            "inchi": "InChI=1S/C18H22N2/c1-19-13-6-14-20-17-9-4-2-7-15(17)11-12-16-8-3-5-10-18(16)20/h2-5,7-10,19H,6,11-14H2,1H3",
+            "inchikey": "HCYAFALTSJYZDH-UHFFFAOYSA-N",
+            "mass": "266.4",
+            "name": "Desipramine",
+            "smiles": "CNCCCN1C2=CC=CC=C2CCC3=CC=CC=C31"
+        },
+        {
+            "@id": "#param_CAS_3d86f4800c",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "50-47-5"
+        },
+        {
+            "@id": "#param_PubChem_CID_956829591b",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "2995"
+        },
+        {
+            "@id": "#param_DTXSID_8856d3e129",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID6022896"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q96",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C18H20O2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_1d1af9ddff"
+                },
+                {
+                    "@id": "#param_PubChem_CID_1322b7c960"
+                },
+                {
+                    "@id": "#param_DTXSID_f4eb4cf35f"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_f549672fe8"
+                }
+            ],
+            "inchi": "InChI=1S/C18H20O2/c19-16-8-4-14(5-9-16)18(12-2-1-3-13-18)15-6-10-17(20)11-7-15/h4-11,19-20H,1-3,12-13H2",
+            "inchikey": "SDDLEVPIDBLVHC-UHFFFAOYSA-N",
+            "mass": "268.3",
+            "name": "Bisphenol-Z",
+            "smiles": "C1CCC(CC1)(C2=CC=C(C=C2)O)C3=CC=C(C=C3)O"
+        },
+        {
+            "@id": "#param_CAS_1d1af9ddff",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "843-55-0"
+        },
+        {
+            "@id": "#param_PubChem_CID_1322b7c960",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "232446"
+        },
+        {
+            "@id": "#param_DTXSID_f4eb4cf35f",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID4047963"
+        },
+        {
+            "@id": "#param_Compound_Wiki_f549672fe8",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q96"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q1881",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "description": "Positive control chemical; source also names Silychristin.",
+            "formula": "C25H22O10",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_27336af8c7"
+                },
+                {
+                    "@id": "#param_PubChem_CID_bc4c668bae"
+                },
+                {
+                    "@id": "#param_DTXSID_ce5b6eef22"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_49f66290a2"
+                }
+            ],
+            "inchi": "InChI=1S/C25H22O10/c1-33-18-6-10(2-3-15(18)28)23-14(9-26)13-4-11(5-17(30)25(13)35-23)24-22(32)21(31)20-16(29)7-12(27)8-19(20)34-24/h2-8,14,22-24,26-30,32H,9H2,1H3/t14-,22+,23+,24-/m1/s1",
+            "inchikey": "BMLIIPOXVWESJG-LMBCONBSSA-N",
+            "mass": "482.4",
+            "name": "Silychristin A",
+            "smiles": "COC1=C(C=CC(=C1)[C@H]2[C@@H](C3=C(O2)C(=CC(=C3)[C@@H]4[C@H](C(=O)C5=C(C=C(C=C5O4)O)O)O)O)CO)O"
+        },
+        {
+            "@id": "#param_CAS_27336af8c7",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "33889-69-9"
+        },
+        {
+            "@id": "#param_PubChem_CID_bc4c668bae",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "441764"
+        },
+        {
+            "@id": "#param_DTXSID_ce5b6eef22",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID50187512"
+        },
+        {
+            "@id": "#param_Compound_Wiki_49f66290a2",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q1881"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q89",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C15H10F6O2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_6433b64075"
+                },
+                {
+                    "@id": "#param_PubChem_CID_732605528d"
+                },
+                {
+                    "@id": "#param_DTXSID_cdef071453"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_0e6fdaf82a"
+                }
+            ],
+            "inchi": "InChI=1S/C15H10F6O2/c16-14(17,18)13(15(19,20)21,9-1-5-11(22)6-2-9)10-3-7-12(23)8-4-10/h1-8,22-23H",
+            "inchikey": "ZFVMWEVVKGLCIJ-UHFFFAOYSA-N",
+            "mass": "336.23",
+            "name": "Bisphenol-AF",
+            "smiles": "C1=CC(=CC=C1C(C2=CC=C(C=C2)O)(C(F)(F)F)C(F)(F)F)O"
+        },
+        {
+            "@id": "#param_CAS_6433b64075",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "1478-61-1"
+        },
+        {
+            "@id": "#param_PubChem_CID_732605528d",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "73864"
+        },
+        {
+            "@id": "#param_DTXSID_cdef071453",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID7037717"
+        },
+        {
+            "@id": "#param_Compound_Wiki_0e6fdaf82a",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q89"
+        },
+        {
+            "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6282",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C20H8Br4Na2O10S2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_4ca682baa0"
+                },
+                {
+                    "@id": "#param_PubChem_CID_1e4cac0357"
+                },
+                {
+                    "@id": "#param_DTXSID_2e9a69e10e"
+                }
+            ],
+            "inchi": "InChI=1S/C20H10Br4O10S2.2Na/c21-15-13-14(16(22)18(24)17(15)23)20(34-19(13)27,7-1-3-9(25)11(5-7)35(28,29)30)8-2-4-10(26)12(6-8)36(31,32)33;;/h1-6,25-26H,(H,28,29,30)(H,31,32,33);;/q;2*+1/p-2",
+            "inchikey": "GHAFORRTMVIXHS-UHFFFAOYSA-L",
+            "mass": "838.0",
+            "name": "Bromosulfophthalein",
+            "smiles": "C1=CC(=C(C=C1C2(C3=C(C(=C(C(=C3Br)Br)Br)Br)C(=O)O2)C4=CC(=C(C=C4)O)S(=O)(=O)[O-])S(=O)(=O)[O-])O.[Na+].[Na+]"
+        },
+        {
+            "@id": "#param_CAS_4ca682baa0",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "71-67-0"
+        },
+        {
+            "@id": "#param_PubChem_CID_1e4cac0357",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "6282"
+        },
+        {
+            "@id": "#param_DTXSID_2e9a69e10e",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID9023621"
+        },
+        {
+            "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/2520",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C27H38N2O4",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_b27af5d6ce"
+                },
+                {
+                    "@id": "#param_PubChem_CID_16f4a88b62"
+                },
+                {
+                    "@id": "#param_DTXSID_409f241dc2"
+                }
+            ],
+            "inchi": "InChI=1S/C27H38N2O4/c1-20(2)27(19-28,22-10-12-24(31-5)26(18-22)33-7)14-8-15-29(3)16-13-21-9-11-23(30-4)25(17-21)32-6/h9-12,17-18,20H,8,13-16H2,1-7H3",
+            "inchikey": "SGTNSNPWRIOYBX-UHFFFAOYSA-N",
+            "mass": "454.6",
+            "name": "Verapamil",
+            "smiles": "CC(C)C(CCCN(C)CCC1=CC(=C(C=C1)OC)OC)(C#N)C2=CC(=C(C=C2)OC)OC"
+        },
+        {
+            "@id": "#param_CAS_b27af5d6ce",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "52-53-9"
+        },
+        {
+            "@id": "#param_PubChem_CID_16f4a88b62",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "2520"
+        },
+        {
+            "@id": "#param_DTXSID_409f241dc2",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID9041152"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q84",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C15H14O5",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_1ffc5b1982"
+                },
+                {
+                    "@id": "#param_PubChem_CID_f55a6d1bff"
+                },
+                {
+                    "@id": "#param_DTXSID_12b7fdb818"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_f1f8e1def0"
+                }
+            ],
+            "inchi": "InChI=1S/C15H14O5/c16-10-4-1-9(2-5-10)3-6-12(18)15-13(19)7-11(17)8-14(15)20/h1-2,4-5,7-8,16-17,19-20H,3,6H2",
+            "inchikey": "VGEREEWJJVICBM-UHFFFAOYSA-N",
+            "mass": "274.27",
+            "name": "Phloretin",
+            "smiles": "C1=CC(=CC=C1CCC(=O)C2=C(C=C(C=C2O)O)O)O"
+        },
+        {
+            "@id": "#param_CAS_1ffc5b1982",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "60-82-2"
+        },
+        {
+            "@id": "#param_PubChem_CID_f55a6d1bff",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "4788"
+        },
+        {
+            "@id": "#param_DTXSID_12b7fdb818",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID6022393"
+        },
+        {
+            "@id": "#param_Compound_Wiki_f1f8e1def0",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q84"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q5156",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C43H47N2NaO6S2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_ffbbc3da4b"
+                },
+                {
+                    "@id": "#param_PubChem_CID_52e66c1665"
+                },
+                {
+                    "@id": "#param_DTXSID_554038f391"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_879238d7b5"
+                }
+            ],
+            "inchi": "InChI=1S/C43H48N2O6S2.Na/c1-42(2)38(44(28-14-16-30-52(46,47)48)36-26-24-32-18-10-12-20-34(32)40(36)42)22-8-6-5-7-9-23-39-43(3,4)41-35-21-13-11-19-33(35)25-27-37(41)45(39)29-15-17-31-53(49,50)51;/h5-13,18-27H,14-17,28-31H2,1-4H3,(H-,46,47,48,49,50,51);/q;+1/p-1",
+            "inchikey": "MOFVSTNWEDAEEK-UHFFFAOYSA-M",
+            "mass": "775.0",
+            "name": "Indocyanine green",
+            "smiles": "CC1(C(=[N+](C2=C1C3=CC=CC=C3C=C2)CCCCS(=O)(=O)[O-])/C=C/C=C/C=C/C=C\\4/C(C5=C(N4CCCCS(=O)(=O)[O-])C=CC6=CC=CC=C65)(C)C)C.[Na+]"
+        },
+        {
+            "@id": "#param_CAS_ffbbc3da4b",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "3599-32-4"
+        },
+        {
+            "@id": "#param_PubChem_CID_52e66c1665",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "5282412"
+        },
+        {
+            "@id": "#param_DTXSID_554038f391",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID2023145"
+        },
+        {
+            "@id": "#param_Compound_Wiki_879238d7b5",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q5156"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q4753",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C21H22O5",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_7c479c4f21"
+                },
+                {
+                    "@id": "#param_PubChem_CID_38412627e7"
+                },
+                {
+                    "@id": "#param_DTXSID_44158b83df"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_c47ce100b1"
+                }
+            ],
+            "inchi": "InChI=1S/C21H22O5/c1-13(2)4-10-16-18(24)12-19(26-3)20(21(16)25)17(23)11-7-14-5-8-15(22)9-6-14/h4-9,11-12,22,24-25H,10H2,1-3H3/b11-7+",
+            "inchikey": "ORXQGKIUCDPEAJ-YRNVUSSQSA-N",
+            "mass": "354.4",
+            "name": "Xanthohumol",
+            "smiles": "CC(=CCC1=C(C(=C(C=C1O)OC)C(=O)/C=C/C2=CC=C(C=C2)O)O)C"
+        },
+        {
+            "@id": "#param_CAS_7c479c4f21",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "6754-58-1"
+        },
+        {
+            "@id": "#param_PubChem_CID_38412627e7",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "639665"
+        },
+        {
+            "@id": "#param_DTXSID_44158b83df",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID00893171"
+        },
+        {
+            "@id": "#param_Compound_Wiki_c47ce100b1",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q4753"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q4788",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C6HCl5O",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_ac8826d5c7"
+                },
+                {
+                    "@id": "#param_PubChem_CID_0d58b291cb"
+                },
+                {
+                    "@id": "#param_DTXSID_a7a03317e0"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_bf88ec37ca"
+                }
+            ],
+            "inchi": "InChI=1S/C6HCl5O/c7-1-2(8)4(10)6(12)5(11)3(1)9/h12H",
+            "inchikey": "IZUPBVBPLAPZRR-UHFFFAOYSA-N",
+            "mass": "266.3",
+            "name": "Pentachlorophenol",
+            "smiles": "C1(=C(C(=C(C(=C1Cl)Cl)Cl)Cl)Cl)O"
+        },
+        {
+            "@id": "#param_CAS_ac8826d5c7",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "87-86-5"
+        },
+        {
+            "@id": "#param_PubChem_CID_0d58b291cb",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "992"
+        },
+        {
+            "@id": "#param_DTXSID_a7a03317e0",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID7021106"
+        },
+        {
+            "@id": "#param_Compound_Wiki_bf88ec37ca",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q4788"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q80",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C15H16O2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_9dca7659b9"
+                },
+                {
+                    "@id": "#param_PubChem_CID_bfe06e8d64"
+                },
+                {
+                    "@id": "#param_DTXSID_4132f5c22d"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_29f3e0d728"
+                }
+            ],
+            "inchi": "InChI=1S/C15H16O2/c1-15(2,11-3-7-13(16)8-4-11)12-5-9-14(17)10-6-12/h3-10,16-17H,1-2H3",
+            "inchikey": "IISBACLAFKSPIT-UHFFFAOYSA-N",
+            "mass": "228.29",
+            "name": "Bisphenol-A",
+            "smiles": "CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O"
+        },
+        {
+            "@id": "#param_CAS_9dca7659b9",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "80-05-7"
+        },
+        {
+            "@id": "#param_PubChem_CID_bfe06e8d64",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "6623"
+        },
+        {
+            "@id": "#param_DTXSID_4132f5c22d",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID7020182"
+        },
+        {
+            "@id": "#param_Compound_Wiki_29f3e0d728",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q80"
+        },
+        {
+            "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/7906",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "CH3Hg",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_c25a3cfb6f"
+                },
+                {
+                    "@id": "#param_PubChem_CID_0b55a1ffe4"
+                },
+                {
+                    "@id": "#param_DTXSID_bde750aa88"
+                }
+            ],
+            "inchi": "InChI=1S/CH3.Hg/h1H3;",
+            "inchikey": "JJWSNOOGIUMOEE-UHFFFAOYSA-N",
+            "mass": "215.63",
+            "name": "Methyl mercury",
+            "smiles": "C[Hg]"
+        },
+        {
+            "@id": "#param_CAS_c25a3cfb6f",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "16056-34-1"
+        },
+        {
+            "@id": "#param_PubChem_CID_0b55a1ffe4",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "7906"
+        },
+        {
+            "@id": "#param_DTXSID_bde750aa88",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID2031615"
+        },
+        {
+            "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/3062316",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C22H26ClN7O2S",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_6de65edffd"
+                },
+                {
+                    "@id": "#param_PubChem_CID_8d3c99b984"
+                },
+                {
+                    "@id": "#param_DTXSID_ec6335f5a8"
+                }
+            ],
+            "inchi": "InChI=1S/C22H26ClN7O2S/c1-14-4-3-5-16(23)20(14)28-21(32)17-13-24-22(33-17)27-18-12-19(26-15(2)25-18)30-8-6-29(7-9-30)10-11-31/h3-5,12-13,31H,6-11H2,1-2H3,(H,28,32)(H,24,25,26,27)",
+            "inchikey": "ZBNZXTGUTAYRHI-UHFFFAOYSA-N",
+            "mass": "488.0",
+            "name": "Dasatinib",
+            "smiles": "CC1=C(C(=CC=C1)Cl)NC(=O)C2=CN=C(S2)NC3=CC(=NC(=N3)C)N4CCN(CC4)CCO"
+        },
+        {
+            "@id": "#param_CAS_6de65edffd",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "302962-49-8"
+        },
+        {
+            "@id": "#param_PubChem_CID_8d3c99b984",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "3062316"
+        },
+        {
+            "@id": "#param_DTXSID_ec6335f5a8",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID4040979"
+        },
+        {
+            "@id": "https://compoundcloud.wikibase.cloud/entity/Q82",
+            "@type": [
+                "MolecularEntity",
+                "schema:BioChemEntity"
+            ],
+            "formula": "C15H12Br4O2",
+            "identifier": [
+                {
+                    "@id": "#param_CAS_81d8d48790"
+                },
+                {
+                    "@id": "#param_PubChem_CID_80a18eb4cc"
+                },
+                {
+                    "@id": "#param_DTXSID_f1865d1a0e"
+                },
+                {
+                    "@id": "#param_Compound_Wiki_447a2112ee"
+                }
+            ],
+            "inchi": "InChI=1S/C15H12Br4O2/c1-15(2,7-3-9(16)13(20)10(17)4-7)8-5-11(18)14(21)12(19)6-8/h3-6,20-21H,1-2H3",
+            "inchikey": "VEORPZCZECFIRK-UHFFFAOYSA-N",
+            "mass": "543.9",
+            "name": "Tetrabromobisphenol-A",
+            "smiles": "CC(C)(C1=CC(=C(C(=C1)Br)O)Br)C2=CC(=C(C(=C2)Br)O)Br"
+        },
+        {
+            "@id": "#param_CAS_81d8d48790",
+            "@type": "PropertyValue",
+            "name": "CAS",
+            "value": "79-94-7"
+        },
+        {
+            "@id": "#param_PubChem_CID_80a18eb4cc",
+            "@type": "PropertyValue",
+            "name": "PubChem CID",
+            "propertyID": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound"
+            },
+            "value": "6618"
+        },
+        {
+            "@id": "#param_DTXSID_f1865d1a0e",
+            "@type": "PropertyValue",
+            "name": "DTXSID",
+            "propertyID": {
+                "@id": "https://comptox.epa.gov/dashboard/chemical/details"
+            },
+            "value": "DTXSID1026081"
+        },
+        {
+            "@id": "#param_Compound_Wiki_447a2112ee",
+            "@type": "PropertyValue",
+            "name": "Compound Wiki",
+            "propertyID": {
+                "@id": "https://compoundcloud.wikibase.cloud/entity"
+            },
+            "value": "Q82"
+        },
+        {
+            "@id": "#PropertyValue_pv_cell_line",
+            "@type": "PropertyValue",
+            "name": "Cell line",
+            "value": "MDCK1-MCT8"
+        },
+        {
+            "@id": "https://aopwiki.org/aops/610",
+            "@type": [
+                "AdverseOutcomePathway",
+                "schema:DefinedTerm"
+            ],
+            "alternateName": "Decreased TH levels leading to developmental neurotoxicity",
+            "identifier": "610",
+            "name": "Decreased thyroid hormone levels in the brain regulated via transport, metabolism and TR activation leading to decreased cognition and motor function",
+            "url": "https://aopwiki.org/aops/610"
+        },
+        {
+            "@id": "https://aopwiki.org/events/2258",
+            "@type": [
+                "KeyEvent",
+                "schema:DefinedTerm"
+            ],
+            "biologicalOrganization": "Molecular",
+            "eventType": "Molecular Initiating Event",
+            "identifier": "2258",
+            "name": "Inhibition, monocarboxylate transporter 8 (MCT8)",
+            "short_name": "Inhibition, monocarboxylate transporter 8 (MCT8)",
+            "url": "https://aopwiki.org/events/2258.json"
+        },
+        {
+            "@id": "https://doi.org/10.1016/j.tiv.2023.105770",
+            "@type": "ScholarlyArticle",
+            "additionalType": "journal-article",
+            "author": [
+                {
+                    "@id": "https://orcid.org/0000-0003-4766-7358"
+                },
+                {
+                    "@id": "https://orcid.org/0009-0004-3506-9400"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0002-9569-7562"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0001-7298-844X"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0003-2050-0961"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0002-9187-9078"
+                },
+                {
+                    "@id": "https://orcid.org/0000-0002-5733-3290"
+                }
+            ],
+            "datePublished": "2024",
+            "headline": "Screening for endocrine disrupting chemicals inhibiting monocarboxylate 8 (MCT8) transporter facilitated thyroid hormone transport using a modified nonradioactive assay",
+            "identifier": "https://doi.org/10.1016/j.tiv.2023.105770",
+            "isPartOf": {
+                "@id": "#journal_0887-2333_volume_96"
+            },
+            "name": "Screening for endocrine disrupting chemicals inhibiting monocarboxylate 8 (MCT8) transporter facilitated thyroid hormone transport using a modified nonradioactive assay",
+            "url": "https://doi.org/10.1016/j.tiv.2023.105770"
+        },
+        {
+            "@id": "#journal_0887-2333",
+            "@type": "Periodical",
+            "issn": "0887-2333",
+            "name": "Toxicology in Vitro"
+        },
+        {
+            "@id": "#journal_0887-2333_volume_96",
+            "@type": "PublicationVolume",
+            "isPartOf": {
+                "@id": "#journal_0887-2333"
+            },
+            "name": "Toxicology in Vitro, volume 96",
+            "volumeNumber": "96"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/README.txt",
+            "@type": [
+                "File",
+                "LabProtocol"
+            ],
+            "contentSize": "4726",
+            "description": "Procedure described in the assay README: MDCK1-MCT8 cells are co-exposed to T3 and test item, washed, intracellular T3 is quantified after UV digestion using the Sandell-Kolthoff reaction, and concentration-response analysis is performed with parallel viability testing.",
+            "encodingFormat": "text/plain",
+            "name": "README.txt",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls",
+            "@type": "File",
+            "contentSize": "3289600",
+            "description": "Raw measurements and spreadsheet calculations for an individual MDCK1-MCT8 experiment using bromosulfophthalein and desipramine.",
+            "encodingFormat": "application/vnd.ms-excel",
+            "name": "220331_SK_MCT8_MDCK1_P3_BSP+Desipramide.xls",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.prism",
+            "@type": "File",
+            "contentSize": "448939",
+            "description": "GraphPad Prism file containing processed results, regression analysis, and visualizations for the bromosulfophthalein and desipramine experiment.",
+            "encodingFormat": "application/octet-stream",
+            "name": "220331_SK_MCT8_MDCK1_P3_BSP+Desipramide.prism",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG.prism",
+            "@type": "File",
+            "contentSize": "448956",
+            "description": "GraphPad Prism file containing processed results, regression analysis, and visualizations for an individual sunitinib and indocyanine green experiment.",
+            "encodingFormat": "application/octet-stream",
+            "name": "220517_SK_MCT8_MDCK1_P1_Sunitinib+ICG.prism",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/Assay-metadata-MCT8-MDCK1-v1.1.xlsx",
+            "@type": "File",
+            "contentSize": "23357",
+            "description": "Assay metadata workbook describing the MCT8-MDCK1 in vitro uptake inhibition assay, biological model, chemicals, exposure, and endpoint readout.",
+            "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "name": "Assay-metadata-MCT8-MDCK1-v1.1.xlsx",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/Study%20wide%20processed%20data/Data%20for%20statistical%20analysis/Krebs%20et%20al%20%282018%29%20-%20Normalization%20of%20Data%20for%20Viability%20and%20Relative%20Cell%20Function%20Curves%20%28ALTEX%29.pdf",
+            "@type": "File",
+            "contentSize": "545480",
+            "description": "Reference article describing normalization of data for viability and relative cell function curves.",
+            "encodingFormat": "application/pdf",
+            "name": "Krebs et al (2018) - Normalization of Data for Viability and Relative Cell Function Curves (ALTEX).pdf",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "S-VHPS21.json",
+            "@type": "File",
+            "contentSize": "12930",
+            "description": "VHP4Safety submission metadata record for study S-VHPS21, including study description, authors, organizations, funding, biological model, chemicals, exposure, endpoint, AOP, and licence.",
+            "encodingFormat": "application/json",
+            "name": "S-VHPS21.json",
+            "sdDatePublished": "2025-11-10"
+        },
+        {
+            "@id": "#Sample_sample_proc_prepare_mdck1_mct8_test_system_output_sample",
+            "@type": [
+                "BioSample",
+                "Sample",
+                "schema:Thing"
+            ],
+            "derivesFrom": {
+                "@id": "https://www.cellosaurus.org/CVCL_0592"
+            },
+            "name": "proc_prepare_mdck1_mct8_test_system output sample",
+            "sampleType": {
+                "@id": "http://purl.obolibrary.org/obo/OBI_0001876"
+            }
+        },
+        {
+            "@id": "http://purl.obolibrary.org/obo/NCIT_C16403",
+            "@type": "DefinedTerm",
+            "inDefinedTermSet": {
+                "@id": "http://purl.obolibrary.org/obo/ncit.owl"
+            },
+            "name": "cell line",
+            "termCode": [
+                "NCIT:C16403",
+                "IUCLID:108174"
+            ]
+        },
+        {
+            "@id": "http://purl.obolibrary.org/obo/UBERON_0002113",
+            "@type": "DefinedTerm",
+            "name": "kidney",
+            "termCode": "UBERON:0002113"
+        },
+        {
+            "@id": "#param_Organ_ab40c39111",
+            "@type": "PropertyValue",
+            "additionalType": "CharacteristicValue",
+            "name": "Organ",
+            "propertyID": {
+                "@id": "http://purl.obolibrary.org/obo/UBERON_0000062"
+            },
+            "value": "Kidney",
+            "valueReference": {
+                "@id": "http://purl.obolibrary.org/obo/UBERON_0002113"
+            }
+        },
+        {
+            "@id": "#param_Tissue_6dd76f8a25",
+            "@type": "PropertyValue",
+            "additionalType": "CharacteristicValue",
+            "name": "Tissue",
+            "propertyID": {
+                "@id": "http://purl.obolibrary.org/obo/UBERON_0000479"
+            },
+            "value": "Kidney epithelial cell"
+        },
+        {
+            "@id": "#param_cell_type_c56293f53d",
+            "@type": "PropertyValue",
+            "additionalType": "CharacteristicValue",
+            "name": "cell type",
+            "propertyID": {
+                "@id": "http://www.ebi.ac.uk/efo/EFO_0000324"
+            },
+            "value": "MDCK1 cells"
+        },
+        {
+            "@id": "https://www.cellosaurus.org/CVCL_0592",
+            "@type": [
+                "BioSample",
+                "Sample",
+                "schema:Thing"
+            ],
+            "additionalProperty": [
+                {
+                    "@id": "#param_Organ_ab40c39111"
+                },
+                {
+                    "@id": "#param_Tissue_6dd76f8a25"
+                },
+                {
+                    "@id": "#param_cell_type_c56293f53d"
+                }
+            ],
+            "alternateName": [
+                "MDCK I",
+                "MDCKI",
+                "MDCK1",
+                "MDCK-1",
+                "MDCK-I"
+            ],
+            "description": "MDCK1 cells stably transfected with a pcDNA3.1 vector containing a cDNA fragment encoding human MCT8; supplier ECACC.",
+            "identifier": "CVCL_0592",
+            "name": "MDCK1-MCT8",
+            "sameAs": [
+                "http://purl.obolibrary.org/obo/BTO_0004606",
+                "http://purl.obolibrary.org/obo/CLO_0007649"
+            ],
+            "sampleType": {
+                "@id": "http://purl.obolibrary.org/obo/NCIT_C16403"
+            },
+            "taxonomicRange": {
+                "@id": "http://purl.obolibrary.org/obo/NCBITaxon_9615"
+            },
+            "url": "https://www.cellosaurus.org/CVCL_0592"
+        },
+        {
+            "@id": "http://purl.obolibrary.org/obo/NCBITaxon_9615",
+            "@type": "DefinedTerm",
+            "name": "Canis lupus familiaris (Dog)"
+        },
+        {
+            "@id": "#Study_study_mct8_mdck1_assay_study",
+            "@type": "Dataset",
+            "additionalProperty": {
+                "@id": "#param_grantNumber_d2d145341f"
+            },
+            "additionalType": "Study",
+            "affiliation": [
+                {
+                    "@id": "https://ror.org/04pp8hn57"
+                },
+                {
+                    "@id": "https://ror.org/008xxew50"
+                },
+                {
+                    "@id": "https://ror.org/00dn4t376"
+                }
+            ],
+            "aop": {
+                "@id": "https://aopwiki.org/aops/610"
+            },
+            "contributor": [
+                {
+                    "@id": "https://ror.org/04pp8hn57"
+                },
+                {
+                    "@id": "https://ror.org/008xxew50"
+                },
+                {
+                    "@id": "https://ror.org/00dn4t376"
+                }
+            ],
+            "creator": {
+                "@id": "https://orcid.org/0000-0003-4766-7358"
+            },
+            "datePublished": "2025-11-10",
+            "description": "A cell-based in vitro assay screening chemicals for inhibition of triiodothyronine uptake by MCT8 in an overexpressing MDCK1 cell model.",
+            "hasPart": {
+                "@id": "Assay_MCT8-MDCK1/"
+            },
+            "identifier": "S-VHPS21/study-study_mct8_mdck1_assay_study",
+            "name": "MCT8-MDCK1 assay study",
+            "releaseDate": "2025-11-10",
+            "url": "https://platform.vhp4safety.nl/casestudies/thyroid"
+        },
+        {
+            "@id": "Assay_MCT8-MDCK1/",
+            "@type": "Dataset",
+            "about": [
+                {
+                    "@id": "#LabProcess_proc_prepare_mdck1_mct8_test_system"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3"
+                },
+                {
+                    "@id": "#LabProcess_proc_measure_intracellular_t3_uptake"
+                },
+                {
+                    "@id": "#LabProcess_proc_analyze_mct8_uptake_inhibition_and_viability_data"
+                },
+                {
+                    "@id": "#LabProcess_proc_process_and_statistically_analyse_mct8_mdck1_uptake_and_viability_data"
+                },
+                {
+                    "@id": "#LabProcess_proc_read_out_t3_uptake_by_sandell_kolthoff_colorimetry"
+                }
+            ],
+            "additionalType": "Assay",
+            "affiliation": [
+                {
+                    "@id": "https://ror.org/04pp8hn57"
+                },
+                {
+                    "@id": "https://ror.org/008xxew50"
+                },
+                {
+                    "@id": "https://ror.org/00dn4t376"
+                },
+                {
+                    "@id": "https://ror.org/001w7jn25"
+                }
+            ],
+            "contributor": [
+                {
+                    "@id": "https://ror.org/04pp8hn57"
+                },
+                {
+                    "@id": "https://ror.org/008xxew50"
+                },
+                {
+                    "@id": "https://ror.org/00dn4t376"
+                },
+                {
+                    "@id": "https://ror.org/001w7jn25"
+                }
+            ],
+            "creator": {
+                "@id": "https://orcid.org/0000-0003-4766-7358"
+            },
+            "description": "Uptake transporter inhibition assay measuring T3 uptake in MDCK1-MCT8 cells.",
+            "hasPart": [
+                {
+                    "@id": "Assay_MCT8-MDCK1/Assay-metadata-MCT8-MDCK1-v1.1.xlsx"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/README.txt"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.prism"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG.prism"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Study%20wide%20processed%20data/Data%20for%20statistical%20analysis/Krebs%20et%20al%20%282018%29%20-%20Normalization%20of%20Data%20for%20Viability%20and%20Relative%20Cell%20Function%20Curves%20%28ALTEX%29.pdf"
+                },
+                {
+                    "@id": "S-VHPS21.json"
+                },
+                {
+                    "@id": "data/LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_condition_table.csv"
+                }
+            ],
+            "identifier": "Assay_MCT8-MDCK1",
+            "keyEvent": {
+                "@id": "https://aopwiki.org/events/2258"
+            },
+            "measurementMethod": "Uptake transporter inhibition assay",
+            "measurementTechnique": "Uptake transporter inhibition assay",
+            "name": "Inhibition of MCT8-mediated cellular uptake of triiodothyronine",
+            "url": "https://platform.vhp4safety.nl/casestudies/thyroid"
+        },
+        {
+            "@id": "http://www.ebi.ac.uk/efo/EFO_0003789",
+            "@type": "DefinedTerm",
+            "name": "growth protocol",
+            "termCode": "EFO:0003789"
+        },
+        {
+            "@id": "#LabProcess_proc_prepare_mdck1_mct8_test_system_protocol",
+            "@type": [
+                "LabProtocol",
+                "schema:HowTo"
+            ],
+            "intendedUse": {
+                "@id": "http://www.ebi.ac.uk/efo/EFO_0003789"
+            },
+            "isBasedOn": {
+                "@id": "Assay_MCT8-MDCK1/README.txt"
+            },
+            "name": "Prepare MDCK1-MCT8 test system protocol"
+        },
+        {
+            "@id": "http://purl.obolibrary.org/obo/OBI_0001876",
+            "@type": "DefinedTerm",
+            "inDefinedTermSet": {
+                "@id": "http://purl.obolibrary.org/obo/obi.owl"
+            },
+            "name": "cell culture",
+            "termCode": "OBI:0001876"
+        },
+        {
+            "@id": "#LabProcess_proc_prepare_mdck1_mct8_test_system",
+            "@type": [
+                "LabProcess",
+                "schema:Action"
+            ],
+            "additionalProperty": {
+                "@id": "#PropertyValue_pv_cell_line"
+            },
+            "executesLabProtocol": {
+                "@id": "#LabProcess_proc_prepare_mdck1_mct8_test_system_protocol"
+            },
+            "input": {
+                "@id": "https://www.cellosaurus.org/CVCL_0592"
+            },
+            "name": "Prepare MDCK1-MCT8 test system",
+            "output": {
+                "@id": "#Sample_sample_proc_prepare_mdck1_mct8_test_system_output_sample"
+            }
+        },
+        {
+            "@id": "http://www.ebi.ac.uk/efo/EFO_0003969",
+            "@type": "DefinedTerm",
+            "name": "treatment protocol",
+            "termCode": "EFO:0003969"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_protocol",
+            "@type": [
+                "LabProtocol",
+                "schema:HowTo"
+            ],
+            "intendedUse": {
+                "@id": "http://www.ebi.ac.uk/efo/EFO_0003969"
+            },
+            "isBasedOn": {
+                "@id": "Assay_MCT8-MDCK1/README.txt"
+            },
+            "name": "Expose MDCK1-MCT8 cells to test chemicals and T3 protocol",
+            "reagent": [
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6456015"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/2995"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q96"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q1881"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q89"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6282"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/2520"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q84"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q5156"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q4753"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q4788"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q80"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/7906"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/3062316"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q82"
+                }
+            ]
+        },
+        {
+            "@id": "data/LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_condition_table.csv",
+            "@type": [
+                "File",
+                "csvw:Table"
+            ],
+            "about": [
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6456015"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/2995"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q96"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q1881"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q89"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6282"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/2520"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q84"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q5156"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q4753"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q4788"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q80"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/7906"
+                },
+                {
+                    "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/3062316"
+                },
+                {
+                    "@id": "https://compoundcloud.wikibase.cloud/entity/Q82"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_exposed"
+                }
+            ],
+            "conformsTo": {
+                "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_condition_table_schema"
+            },
+            "contentSize": "129",
+            "description": "This condition table contains NO rows: the column headers and CSVW schema below describe the intended per-well design, but no experimental condition was captured. Any schema-level conformance claim over these columns is vacuous until rows are populated.",
+            "encodingFormat": "text/csv",
+            "name": "AUTOGENERATED — Condition table",
+            "tableSchema": {
+                "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_condition_table_schema"
+            }
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_condition_table_schema",
+            "@type": [
+                "csvw:Schema",
+                "CreativeWork"
+            ],
+            "columns": [
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_well_id"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_assay"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_cell_line"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_compound"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_concentration_value"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_concentration_unit"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_exposure_duration"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_experiment"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_technical_replicate"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_control"
+                }
+            ],
+            "name": "Condition table schema"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_well_id",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "well_id",
+            "propertyUrl": {
+                "@id": "http://purl.org/dc/terms/identifier"
+            },
+            "titles": "well_id"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_assay",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "assay",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/NCIT_C60819"
+            },
+            "titles": "assay"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_cell_line",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "cell_line",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/NCIT_C16403"
+            },
+            "titles": "cell_line",
+            "valueUrl": {
+                "@id": "#Sample_sample_proc_prepare_mdck1_mct8_test_system_output_sample"
+            }
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_compound",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "compound",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/CHEBI_23367"
+            },
+            "titles": "compound",
+            "valueUrl": {
+                "@id": "https://pubchem.ncbi.nlm.nih.gov/compound/6456015"
+            }
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_concentration_value",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "double",
+            "name": "concentration_value",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/PATO_0000033"
+            },
+            "titles": "concentration_value"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_concentration_unit",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "concentration_unit",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/IAO_0000039"
+            },
+            "titles": "concentration_unit"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_exposure_duration",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "exposure_duration",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/NCIT_C83280"
+            },
+            "titles": "exposure_duration"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_experiment",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "experiment",
+            "propertyUrl": {
+                "@id": "http://www.ebi.ac.uk/efo/EFO_0002091"
+            },
+            "titles": "experiment"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_technical_replicate",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "technical_replicate",
+            "propertyUrl": {
+                "@id": "http://www.ebi.ac.uk/efo/EFO_0002090"
+            },
+            "titles": "technical_replicate"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_col_control",
+            "@type": [
+                "csvw:Column",
+                "schema:DefinedTerm"
+            ],
+            "datatype": "string",
+            "name": "control",
+            "propertyUrl": {
+                "@id": "http://purl.obolibrary.org/obo/NCIT_C28143"
+            },
+            "titles": "control"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_exposed",
+            "@type": [
+                "BioSample",
+                "Sample",
+                "schema:Thing"
+            ],
+            "derivesFrom": {
+                "@id": "#Sample_sample_proc_prepare_mdck1_mct8_test_system_output_sample"
+            },
+            "name": "Exposed (Expose MDCK1-MCT8 cells to test chemicals and T3)",
+            "sampleType": {
+                "@id": "http://purl.obolibrary.org/obo/OBI_0001876"
+            }
+        },
+        {
+            "@id": "#param_Exposure_Duration_ef7df84006",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Exposure Duration",
+            "propertyID": "http://purl.obolibrary.org/obo/NCIT_C83280",
+            "value": "30 minutes"
+        },
+        {
+            "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3",
+            "@type": [
+                "LabProcess",
+                "schema:Action"
+            ],
+            "executesLabProtocol": {
+                "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_protocol"
+            },
+            "input": {
+                "@id": "#Sample_sample_proc_prepare_mdck1_mct8_test_system_output_sample"
+            },
+            "name": "Expose MDCK1-MCT8 cells to test chemicals and T3",
+            "output": {
+                "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_exposed"
+            },
+            "parameter": [
+                {
+                    "@id": "#param_Exposure_Duration_ef7df84006"
+                },
+                {
+                    "@id": "#param_Exposure_type_350dc717b3"
+                },
+                {
+                    "@id": "#param_T3_concentration_f7ac8b4680"
+                },
+                {
+                    "@id": "#param_Positive_control_chemical_23cf14f4d2"
+                },
+                {
+                    "@id": "#param_Positive_control_concentration_1a96f79593"
+                },
+                {
+                    "@id": "#param_Time_between_exposure_and_measurement_845011fccb"
+                }
+            ],
+            "parameterValue": [
+                {
+                    "@id": "#param_Exposure_Duration_ef7df84006"
+                },
+                {
+                    "@id": "#param_Exposure_type_350dc717b3"
+                },
+                {
+                    "@id": "#param_T3_concentration_f7ac8b4680"
+                },
+                {
+                    "@id": "#param_Positive_control_chemical_23cf14f4d2"
+                },
+                {
+                    "@id": "#param_Positive_control_concentration_1a96f79593"
+                },
+                {
+                    "@id": "#param_Time_between_exposure_and_measurement_845011fccb"
+                }
+            ]
+        },
+        {
+            "@id": "#param_Exposure_type_350dc717b3",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Exposure type",
+            "value": "single"
+        },
+        {
+            "@id": "#param_T3_concentration_f7ac8b4680",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "T3 concentration",
+            "unitText": "µM",
+            "value": "10"
+        },
+        {
+            "@id": "#param_Positive_control_chemical_23cf14f4d2",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Positive control chemical",
+            "value": "Silychristin"
+        },
+        {
+            "@id": "#param_Positive_control_concentration_1a96f79593",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Positive control concentration",
+            "unitText": "µM",
+            "value": "10"
+        },
+        {
+            "@id": "#param_Time_between_exposure_and_measurement_845011fccb",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Time between exposure and measurement",
+            "unitText": "minutes",
+            "value": "130"
+        },
+        {
+            "@id": "http://www.bioassayontology.org/bao#BAO_0000523",
+            "@type": "DefinedTerm",
+            "name": "assay protocol",
+            "termCode": "BAO:0000523"
+        },
+        {
+            "@id": "#LabProcess_proc_measure_intracellular_t3_uptake_protocol",
+            "@type": [
+                "LabProtocol",
+                "schema:HowTo"
+            ],
+            "intendedUse": {
+                "@id": "http://www.bioassayontology.org/bao#BAO_0000523"
+            },
+            "isBasedOn": {
+                "@id": "Assay_MCT8-MDCK1/README.txt"
+            },
+            "name": "Measure intracellular T3 uptake protocol"
+        },
+        {
+            "@id": "#param_Detection_Instrument_3c2d18116f",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Detection Instrument",
+            "propertyID": "http://www.bioassayontology.org/bao#BAO_0000697",
+            "value": "Multiskan FC Microplate Photometer"
+        },
+        {
+            "@id": "#param_Instrument_Manufacturer_357cbfdfd8",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Instrument Manufacturer",
+            "propertyID": "http://www.bioassayontology.org/bao#BAO_0002628",
+            "value": "Thermo Fisher Scientific"
+        },
+        {
+            "@id": "#param_Measured_Entity_7bac08a6bf",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Measured Entity",
+            "propertyID": "http://www.bioassayontology.org/bao#BAO_0002001",
+            "value": "Absorbance"
+        },
+        {
+            "@id": "#param_Technical_replicate_bc8ac5b874",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Technical replicate",
+            "propertyID": "http://www.ebi.ac.uk/efo/EFO_0002090",
+            "value": "3 to 4"
+        },
+        {
+            "@id": "#param_Endpoint_8e84309481",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Endpoint",
+            "propertyID": "http://www.bioassayontology.org/bao#BAO_0000179",
+            "value": "T3 uptake"
+        },
+        {
+            "@id": "#LabProcess_proc_measure_intracellular_t3_uptake",
+            "@type": [
+                "LabProcess",
+                "schema:Action"
+            ],
+            "executesLabProtocol": {
+                "@id": "#LabProcess_proc_measure_intracellular_t3_uptake_protocol"
+            },
+            "input": [
+                {
+                    "@id": "https://www.cellosaurus.org/CVCL_0592"
+                },
+                {
+                    "@id": "#Sample_sample_proc_prepare_mdck1_mct8_test_system_output_sample"
+                }
+            ],
+            "name": "Measure intracellular T3 uptake",
+            "output": {
+                "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls"
+            },
+            "parameter": [
+                {
+                    "@id": "#param_Detection_Instrument_3c2d18116f"
+                },
+                {
+                    "@id": "#param_Instrument_Manufacturer_357cbfdfd8"
+                },
+                {
+                    "@id": "#param_Measured_Entity_7bac08a6bf"
+                },
+                {
+                    "@id": "#param_Technical_replicate_bc8ac5b874"
+                },
+                {
+                    "@id": "#param_Endpoint_8e84309481"
+                },
+                {
+                    "@id": "#param_Time_point_7e8e822100"
+                },
+                {
+                    "@id": "#param_Replicates_bf85e7a23d"
+                },
+                {
+                    "@id": "#param_Number_of_samples_on_plate_50737d5e1d"
+                },
+                {
+                    "@id": "#param_Endpoint_unit_4d2f512ae9"
+                }
+            ],
+            "parameterValue": [
+                {
+                    "@id": "#param_Detection_Instrument_3c2d18116f"
+                },
+                {
+                    "@id": "#param_Instrument_Manufacturer_357cbfdfd8"
+                },
+                {
+                    "@id": "#param_Measured_Entity_7bac08a6bf"
+                },
+                {
+                    "@id": "#param_Technical_replicate_bc8ac5b874"
+                },
+                {
+                    "@id": "#param_Endpoint_8e84309481"
+                },
+                {
+                    "@id": "#param_Time_point_7e8e822100"
+                },
+                {
+                    "@id": "#param_Replicates_bf85e7a23d"
+                },
+                {
+                    "@id": "#param_Number_of_samples_on_plate_50737d5e1d"
+                },
+                {
+                    "@id": "#param_Endpoint_unit_4d2f512ae9"
+                }
+            ]
+        },
+        {
+            "@id": "#param_Time_point_7e8e822100",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Time point",
+            "unitText": "minutes",
+            "value": "130"
+        },
+        {
+            "@id": "#param_Replicates_bf85e7a23d",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Replicates",
+            "value": "3 to 4"
+        },
+        {
+            "@id": "#param_Number_of_samples_on_plate_50737d5e1d",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Number of samples on plate",
+            "value": "3"
+        },
+        {
+            "@id": "#param_Endpoint_unit_4d2f512ae9",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Endpoint unit",
+            "value": "fraction of total T3 uptake"
+        },
+        {
+            "@id": "http://purl.obolibrary.org/obo/OBI_0200000",
+            "@type": "DefinedTerm",
+            "name": "data transformation",
+            "termCode": "OBI:0200000"
+        },
+        {
+            "@id": "#LabProcess_proc_analyze_mct8_uptake_inhibition_and_viability_data_protocol",
+            "@type": [
+                "LabProtocol",
+                "schema:HowTo"
+            ],
+            "intendedUse": {
+                "@id": "http://purl.obolibrary.org/obo/OBI_0200000"
+            },
+            "isBasedOn": {
+                "@id": "Assay_MCT8-MDCK1/README.txt"
+            },
+            "name": "Analyze MCT8 uptake inhibition and viability data protocol"
+        },
+        {
+            "@id": "#param_Data_Calculation_and_Statistics_5fddef3e33",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Data Calculation and Statistics",
+            "value": "Calibration-curve conversion, normalization to control, concentration-response regression, BMC20/IC20 estimation, and interstudy statistical analysis."
+        },
+        {
+            "@id": "#param_Computational_Tool_f7bb50abc1",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Computational Tool",
+            "value": "GraphPad Prism"
+        },
+        {
+            "@id": "#LabProcess_proc_analyze_mct8_uptake_inhibition_and_viability_data",
+            "@type": [
+                "LabProcess",
+                "schema:Action"
+            ],
+            "executesLabProtocol": {
+                "@id": "#LabProcess_proc_analyze_mct8_uptake_inhibition_and_viability_data_protocol"
+            },
+            "input": {
+                "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls"
+            },
+            "name": "Analyze MCT8 uptake inhibition and viability data",
+            "output": [
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.prism"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG.prism"
+                }
+            ],
+            "parameter": [
+                {
+                    "@id": "#param_Data_Calculation_and_Statistics_5fddef3e33"
+                },
+                {
+                    "@id": "#param_Computational_Tool_f7bb50abc1"
+                },
+                {
+                    "@id": "#param_Concentration-response_output_f0a3ffbb8c"
+                },
+                {
+                    "@id": "#param_Parallel_viability_assessment_a6360825b9"
+                },
+                {
+                    "@id": "#param_Normalization_de0eda5942"
+                }
+            ],
+            "parameterValue": [
+                {
+                    "@id": "#param_Data_Calculation_and_Statistics_5fddef3e33"
+                },
+                {
+                    "@id": "#param_Computational_Tool_f7bb50abc1"
+                },
+                {
+                    "@id": "#param_Concentration-response_output_f0a3ffbb8c"
+                },
+                {
+                    "@id": "#param_Parallel_viability_assessment_a6360825b9"
+                },
+                {
+                    "@id": "#param_Normalization_de0eda5942"
+                }
+            ]
+        },
+        {
+            "@id": "#param_Concentration-response_output_f0a3ffbb8c",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Concentration-response output",
+            "value": "BMC20/IC20"
+        },
+        {
+            "@id": "#param_Parallel_viability_assessment_a6360825b9",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Parallel viability assessment",
+            "value": "Run cell viability assays under similar exposure conditions"
+        },
+        {
+            "@id": "#param_Normalization_de0eda5942",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Normalization",
+            "value": "Percentage of control data"
+        },
+        {
+            "@id": "#LabProcess_proc_process_and_statistically_analyse_mct8_mdck1_uptake_and_viability_data_protocol",
+            "@type": [
+                "LabProtocol",
+                "schema:HowTo"
+            ],
+            "intendedUse": {
+                "@id": "http://purl.obolibrary.org/obo/OBI_0200000"
+            },
+            "isBasedOn": {
+                "@id": "Assay_MCT8-MDCK1/README.txt"
+            },
+            "name": "Process and statistically analyse MCT8-MDCK1 uptake and viability data protocol"
+        },
+        {
+            "@id": "#param_Data_Calculation_and_Statistics_f860382345",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Data Calculation and Statistics",
+            "value": "Convert raw measurements to processed values, normalize to controls, fit concentration-response curves, calculate benchmark concentration or IC20 values, and perform interstudy statistics."
+        },
+        {
+            "@id": "#LabProcess_proc_process_and_statistically_analyse_mct8_mdck1_uptake_and_viability_data",
+            "@type": [
+                "LabProcess",
+                "schema:Action"
+            ],
+            "executesLabProtocol": {
+                "@id": "#LabProcess_proc_process_and_statistically_analyse_mct8_mdck1_uptake_and_viability_data_protocol"
+            },
+            "input": {
+                "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls"
+            },
+            "name": "Process and statistically analyse MCT8-MDCK1 uptake and viability data",
+            "output": [
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.prism"
+                },
+                {
+                    "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG/220517_SK_MCT8_MDCK1_P1_Sunitinib%2BICG.prism"
+                }
+            ],
+            "parameter": [
+                {
+                    "@id": "#param_Data_Calculation_and_Statistics_f860382345"
+                },
+                {
+                    "@id": "#param_Computational_Tool_f7bb50abc1"
+                },
+                {
+                    "@id": "#param_Concentration-response_metric_db3d3b6b18"
+                },
+                {
+                    "@id": "#param_Parallel_cytotoxicity_assessment_6f8c6308cb"
+                }
+            ],
+            "parameterValue": [
+                {
+                    "@id": "#param_Data_Calculation_and_Statistics_f860382345"
+                },
+                {
+                    "@id": "#param_Computational_Tool_f7bb50abc1"
+                },
+                {
+                    "@id": "#param_Concentration-response_metric_db3d3b6b18"
+                },
+                {
+                    "@id": "#param_Parallel_cytotoxicity_assessment_6f8c6308cb"
+                }
+            ]
+        },
+        {
+            "@id": "#param_Concentration-response_metric_db3d3b6b18",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Concentration-response metric",
+            "value": "BMC20/IC20"
+        },
+        {
+            "@id": "#param_Parallel_cytotoxicity_assessment_6f8c6308cb",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Parallel cytotoxicity assessment",
+            "value": "cell viability assay"
+        },
+        {
+            "@id": "#LabProcess_proc_read_out_t3_uptake_by_sandell_kolthoff_colorimetry_protocol",
+            "@type": [
+                "LabProtocol",
+                "schema:HowTo"
+            ],
+            "intendedUse": {
+                "@id": "http://www.bioassayontology.org/bao#BAO_0000523"
+            },
+            "isBasedOn": {
+                "@id": "Assay_MCT8-MDCK1/README.txt"
+            },
+            "name": "Read out T3 uptake by Sandell-Kolthoff colorimetry protocol"
+        },
+        {
+            "@id": "#param_Detection_Instrument_b6d847baeb",
+            "@type": "PropertyValue",
+            "additionalType": "ParameterValue",
+            "name": "Detection Instrument",
+            "propertyID": "http://www.bioassayontology.org/bao#BAO_0000697",
+            "value": "Multiskan™ FC Microplate Photometer"
+        },
+        {
+            "@id": "#LabProcess_proc_read_out_t3_uptake_by_sandell_kolthoff_colorimetry",
+            "@type": [
+                "LabProcess",
+                "schema:Action"
+            ],
+            "executesLabProtocol": {
+                "@id": "#LabProcess_proc_read_out_t3_uptake_by_sandell_kolthoff_colorimetry_protocol"
+            },
+            "input": {
+                "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_exposed"
+            },
+            "name": "Read out T3 uptake by Sandell-Kolthoff colorimetry",
+            "output": {
+                "@id": "Assay_MCT8-MDCK1/Raw%20data%20%2B%20individual%20processed%20data/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide/220331_SK_MCT8_MDCK1_P3_BSP%2BDesipramide.xls"
+            },
+            "parameter": [
+                {
+                    "@id": "#param_Detection_Instrument_b6d847baeb"
+                },
+                {
+                    "@id": "#param_Instrument_Manufacturer_357cbfdfd8"
+                },
+                {
+                    "@id": "#param_Measured_Entity_7bac08a6bf"
+                },
+                {
+                    "@id": "#param_Technical_replicate_bc8ac5b874"
+                },
+                {
+                    "@id": "#param_Endpoint_8e84309481"
+                },
+                {
+                    "@id": "#param_Endpoint_unit_4d2f512ae9"
+                },
+                {
+                    "@id": "#param_Time_point_7e8e822100"
+                },
+                {
+                    "@id": "#param_Number_of_samples_on_plate_50737d5e1d"
+                }
+            ],
+            "parameterValue": [
+                {
+                    "@id": "#param_Detection_Instrument_b6d847baeb"
+                },
+                {
+                    "@id": "#param_Instrument_Manufacturer_357cbfdfd8"
+                },
+                {
+                    "@id": "#param_Measured_Entity_7bac08a6bf"
+                },
+                {
+                    "@id": "#param_Technical_replicate_bc8ac5b874"
+                },
+                {
+                    "@id": "#param_Endpoint_8e84309481"
+                },
+                {
+                    "@id": "#param_Endpoint_unit_4d2f512ae9"
+                },
+                {
+                    "@id": "#param_Time_point_7e8e822100"
+                },
+                {
+                    "@id": "#param_Number_of_samples_on_plate_50737d5e1d"
+                }
+            ]
+        },
+        {
+            "@id": "https://github.com/johannehouweling/vitro-crate",
+            "@type": "SoftwareApplication",
+            "name": "vitro-crate",
+            "url": "https://github.com/johannehouweling/vitro-crate",
+            "version": "0.1.0+gb6c4f4d"
+        },
+        {
+            "@id": "#vitro-crate_run",
+            "@type": "CreateAction",
+            "additionalProperty": [
+                {
+                    "@id": "#param_Model_provider_8799c5463a"
+                },
+                {
+                    "@id": "#param_Build_architecture_aba499f887"
+                },
+                {
+                    "@id": "#param_Input_tokens_5b44a88596"
+                },
+                {
+                    "@id": "#param_Output_tokens_cd137d2318"
+                },
+                {
+                    "@id": "#param_LLM_calls_ad677d9429"
+                },
+                {
+                    "@id": "#param_Run_duration_f85cc4cca2"
+                },
+                {
+                    "@id": "#param_Model_time_e845636868"
+                },
+                {
+                    "@id": "#param_Estimated_cost_ca5bd5a0f5"
+                },
+                {
+                    "@id": "#param_max_iterations_bb52d2d5be"
+                },
+                {
+                    "@id": "#param_max_history_tokens_45606e0971"
+                }
+            ],
+            "endTime": "2026-12-02T23:52:12.573362+01:00",
+            "instrument": [
+                {
+                    "@id": "https://github.com/johannehouweling/vitro-crate"
+                },
+                {
+                    "@id": "#model_gpt-5.6-luna"
+                }
+            ],
+            "name": "vitro-crate build",
+            "result": [
+                {
+                    "@id": "./"
+                },
+                {
+                    "@id": "#LabProcess_proc_prepare_mdck1_mct8_test_system_protocol"
+                },
+                {
+                    "@id": "#LabProcess_proc_expose_mdck1_mct8_cells_to_test_chemicals_and_t3_protocol"
+                },
+                {
+                    "@id": "#LabProcess_proc_measure_intracellular_t3_uptake_protocol"
+                },
+                {
+                    "@id": "#LabProcess_proc_analyze_mct8_uptake_inhibition_and_viability_data_protocol"
+                },
+                {
+                    "@id": "#LabProcess_proc_process_and_statistically_analyse_mct8_mdck1_uptake_and_viability_data_protocol"
+                },
+                {
+                    "@id": "#LabProcess_proc_read_out_t3_uptake_by_sandell_kolthoff_colorimetry_protocol"
+                }
+            ],
+            "startTime": "2026-12-02T23:37:50.120606+01:00"
+        },
+        {
+            "@id": "#model_gpt-5.6-luna",
+            "@type": "SoftwareApplication",
+            "name": "gpt-5.6-luna",
+            "provider": "openai",
+            "url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+            "version": "gpt-5.6-luna"
+        },
+        {
+            "@id": "#param_Model_provider_8799c5463a",
+            "@type": "PropertyValue",
+            "name": "Model provider",
+            "value": "openai"
+        },
+        {
+            "@id": "#param_Build_architecture_aba499f887",
+            "@type": "PropertyValue",
+            "name": "Build architecture",
+            "value": "react"
+        },
+        {
+            "@id": "#param_Input_tokens_5b44a88596",
+            "@type": "PropertyValue",
+            "name": "Input tokens",
+            "value": "4205740"
+        },
+        {
+            "@id": "#param_Output_tokens_cd137d2318",
+            "@type": "PropertyValue",
+            "name": "Output tokens",
+            "value": "36948"
+        },
+        {
+            "@id": "#param_LLM_calls_ad677d9429",
+            "@type": "PropertyValue",
+            "name": "LLM calls",
+            "value": "135"
+        },
+        {
+            "@id": "#param_Run_duration_f85cc4cca2",
+            "@type": "PropertyValue",
+            "name": "Run duration",
+            "unitText": "s",
+            "value": "862.453"
+        },
+        {
+            "@id": "#param_Model_time_e845636868",
+            "@type": "PropertyValue",
+            "name": "Model time",
+            "unitText": "s",
+            "value": "603.007"
+        },
+        {
+            "@id": "#param_Estimated_cost_ca5bd5a0f5",
+            "@type": "PropertyValue",
+            "name": "Estimated cost",
+            "unitText": "USD",
+            "value": "4.427428"
+        },
+        {
+            "@id": "#param_max_iterations_bb52d2d5be",
+            "@type": "PropertyValue",
+            "name": "max_iterations",
+            "value": "100"
+        },
+        {
+            "@id": "#param_max_history_tokens_45606e0971",
+            "@type": "PropertyValue",
+            "name": "max_history_tokens",
+            "value": "12000"
+        },
+        {
+            "@id": "https://doi.org/10.3030/825161",
+            "@type": "Grant",
+            "alternateName": "ATHENA",
+            "funder": {
+                "@id": "https://ror.org/00k4n6c32"
+            },
+            "identifier": "825161",
+            "name": "Assays for the identification of Thyroid Hormone axis-disrupting chemicals: Elaborating Novel Assessment strategies",
+            "url": "https://cordis.europa.eu/project/id/825161"
+        },
+        {
+            "@id": "#param_grant_id_ed2134c167",
+            "@type": "PropertyValue",
+            "name": "grant id",
+            "value": "82516"
+        },
+        {
+            "@id": "#param_grantNumber_d2d145341f",
+            "@type": "PropertyValue",
+            "name": "grantNumber",
+            "value": "825161"
+        },
+        {
+            "@id": "ro-crate-preview.html",
+            "@type": "CreativeWork",
+            "about": {
+                "@id": "./"
+            },
+            "description": "Browsable HTML rendering of this crate's metadata, generated by vitro-crate.",
+            "encodingFormat": "text/html",
+            "name": "AUTOGENERATED — RO-Crate preview"
+        },
+        {
+            "@id": "ro-crate-metadata-maturity.html",
+            "@type": [
+                "File",
+                "CreativeWork"
+            ],
+            "about": {
+                "@id": "./"
+            },
+            "description": "Profile adherence, FAIR/DSM, MIT coverage, and Bridge2AI AI-readiness for this crate, generated by vitro-crate.",
+            "encodingFormat": "text/html",
+            "name": "AUTOGENERATED — RO-Crate maturity report"
+        }
+    ]
+}

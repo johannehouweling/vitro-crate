@@ -37,6 +37,7 @@ dependencies = [
     "pyshacl>=0.26,<0.40",
     "defusedxml>=0.7.1",
     "markdown>=3.7",
+    "rdflib>=7.6",
 ]
 
 [project.optional-dependencies]

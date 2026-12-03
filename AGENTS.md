@@ -175,10 +175,11 @@ Change the generator or its source, then regenerate.
 | SHACL passes, verification, identifier namespaces, the profile crate | [validation](docs/design/validation.md) |
 | MIT / FAIR / DSM / AIR scoring | [assessments](docs/design/assessments.md) |
 | The maturity report, entity explorer, assay lanes | [report](docs/design/report.md) |
+| A repository record written from the crate (BioStudies PageTab) | [D19](docs/adr/D19-a-collection-record-is-generated-from-the-crate.md); the mapping's own header |
 | Registry clients, caching, rate limits | [lookups](docs/design/lookups.md) |
 | The ReAct graph, prompt, history, models, `run_build` | [the ReAct loop](docs/design/react-loop.md) |
 | Sessions, resume, `HumanInterface`, smoke-test and unattended modes | [sessions and HITL](docs/design/sessions-and-hitl.md) |
-| Why something is the way it is | [decision records](docs/adr/README.md) (`D1`–`D18`; code cites them by id) |
+| Why something is the way it is | [decision records](docs/adr/README.md) (`D1`–`D19`; code cites them by id) |
 
 ## Project structure
 
@@ -199,6 +200,7 @@ vitro-crate/
 │   ├── shapes/tox/              ISA-Tox SHACL shapes (base + ISA ship with rocrate_validator)
 │   ├── vocabulary/              Vendored type supertypes + Bioregistry identifier records
 │   ├── contexts/                Vendored RO-Crate 1.1 / 1.2 JSON-LD contexts
+│   ├── pagetab/                 One PageTab mapping (+ its template) per BioStudies collection
 │   └── docs/                    The profile specification
 ├── lookups/                     External API clients
 │   ├── cellosaurus.py, pubchem.py, comptox.py, aopwiki.py, bao.py
@@ -231,6 +233,7 @@ vitro-crate/
 │   │   ├── entity_explorer_layout.js  …where its nodes go
 │   │   ├── explorer_inspector.js  …the panel and vocabulary both viewers share
 │   │   ├── assay_lane.py        Assay-lane section
+│   │   ├── pagetab.py           BioStudies PageTab record of a crate (D19)
 │   │   ├── assay_lane_view.js   …where one assay's nodes go
 │   │   ├── assay_lane_app.js    …its browser half: SVG, chips, folds, inspector
 │   │   ├── payload_codec.js     …the wire format its data island carries
