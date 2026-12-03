@@ -155,6 +155,23 @@ class TestRecordOfTheRealDeposit:
         (event,) = _attributes(section, "AOP event")
         assert _qualifier(event, "URL") == "https://aopwiki.org/events/2258"
 
+    def test_the_bioassay_is_what_the_assay_measures_not_how(self):
+        # measurementMethod is what an assay measures, measurementTechnique how,
+        # e.g. the detection instrument (isa_tox.md, Assay - Key Event).
+        document = json.loads(RECORDED.read_text(encoding="utf-8"))
+        bao = "http://www.bioassayontology.org/bao#BAO_0010196"
+        for entity in document["@graph"]:
+            if entity.get("additionalType") == "Assay":
+                entity["measurementMethod"] = {"@id": bao}
+                entity["measurementTechnique"] = "Spectramax M2 microplate reader"
+        term = {"@id": bao, "@type": "DefinedTerm", "name": "uptake transporter inhibition assay"}
+        document["@graph"].append(term)
+        (bioassay,) = _attributes(pagetab_from_crate(document)["section"], "Bioassay")
+        assert bioassay["value"] == "uptake transporter inhibition assay"
+        assert _qualifier(bioassay, "URL") == bao
+        assert _qualifier(bioassay, "Ontology") == "BAO"
+        assert _qualifier(bioassay, "TermId") == "BAO_0010196"
+
     def test_the_bioassay_is_named(self, recorded_record):
         assert (
             _value(recorded_record["section"], "Bioassay") == "Uptake transporter inhibition assay"
