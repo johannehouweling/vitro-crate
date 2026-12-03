@@ -17,6 +17,8 @@ tested in ``test_assay_lane_section.py``.
 
 from __future__ import annotations
 
+import copy
+
 import pytest
 
 from builder.writers.entity_explorer import (
@@ -154,6 +156,37 @@ class TestTheLaneDrawsOneAssay:
     def test_an_id_that_is_not_an_assay_draws_nothing(self, crate):
         assert _select_assay_lane(crate, "#study") == set()
         assert _select_assay_lane(crate, "#nope") == set()
+
+
+class TestTheLaneFollowsTheSamples:
+    """A lane does not depend on where its steps are listed (#920).
+
+    ISA lists the steps that make the samples on the Study and the steps that
+    measure them on the Assay. The lane reaches the first through the samples the
+    second consumed, so it draws the same chain either way.
+    """
+
+    @staticmethod
+    def _lanes(graph: dict) -> dict[str, list[str]]:
+        return {lane["assay"]: lane["members"] for lane in build_assay_lanes(graph)}
+
+    def test_steps_listed_on_the_study_stay_in_the_lane(self):
+        expected = self._lanes(assay_lane_graph())["#assay-a"]
+        moved = copy.deepcopy(assay_lane_graph())
+        nodes = {n["@id"]: n for n in moved["@graph"]}
+        nodes["#assay-a"]["about"] = [{"@id": "#readout-a"}, {"@id": "#analysis-a"}]
+        nodes["#study"]["about"] = [{"@id": "#culture-a"}, {"@id": "#exposure-a"}]
+        assert self._lanes(moved)["#assay-a"] == expected
+
+    def test_another_assay_s_steps_stay_out(self):
+        moved = copy.deepcopy(assay_lane_graph())
+        nodes = {n["@id"]: n for n in moved["@graph"]}
+        nodes["#assay-a"]["about"] = [{"@id": "#readout-a"}, {"@id": "#analysis-a"}]
+        nodes["#study"]["about"] = [
+            {"@id": f"#{s}"} for s in ("culture-a", "exposure-a", "culture-b", "exposure-b")
+        ]
+        lane = self._lanes(moved)["#assay-a"]
+        assert "#exposure-b" not in lane and "#culture-b" not in lane
 
 
 class TestTheLanesAreMintedFromTheCrate:

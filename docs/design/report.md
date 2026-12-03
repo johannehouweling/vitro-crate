@@ -229,7 +229,9 @@ files — one lane at a time, chosen by a chip per assay minted from the ISA inv
 section; no lede. It is not an explorer view because a lane needs a fixed-order flat drawing, not a
 pan-and-zoom viewport; it draws **plain hand-built SVG** (no React, React Flow or layout library).
 
-A lane draws the assay's steps, materials **one hop** out (a hop, not a closure, so a shared file
+A lane draws the assay's steps — those it is `about` and those upstream that made the samples they
+consumed, wherever those are listed (ISA puts them on the Study), followed back through samples
+only, never a file (#920) — materials **one hop** out (a hop, not a closure, so a shared file
 cannot lead out of the assay), each step's protocol, and compounds one hop past those protocols —
 never the Study, the Investigation or the assay itself (it would rebuild the star #678 removed).
 The lane key is the assay's **name** slug; where names collide, every colliding lane takes an
