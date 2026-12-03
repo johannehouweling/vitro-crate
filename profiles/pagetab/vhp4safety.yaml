@@ -125,13 +125,16 @@ section:
       valqual:
         URL: ?URL
     - name: Bioassay
+      # What the assay measures; measurementTechnique is how (the instrument).
+      # A BAO term is not an OBO IRI (…/bao#BAO_0010196), so the TermId is
+      # whatever follows the IRI's last / or #.
       query: |
         SELECT DISTINCT ?value ?URL ?TermId ?Ontology WHERE {
-          ?assay schema:additionalType "Assay" ; schema:measurementTechnique ?technique .
-          OPTIONAL { ?technique schema:name ?name }
-          BIND(COALESCE(?name, STR(?technique)) AS ?value)
-          BIND(IF(isIRI(?technique), STR(?technique), "") AS ?URL)
-          BIND(STRAFTER(STR(?technique), STR(obo:)) AS ?TermId)
+          ?assay schema:additionalType "Assay" ; schema:measurementMethod ?method .
+          OPTIONAL { ?method schema:name ?name }
+          BIND(COALESCE(?name, STR(?method)) AS ?value)
+          BIND(IF(isIRI(?method), STR(?method), "") AS ?URL)
+          BIND(IF(isIRI(?method), REPLACE(STR(?method), "^.*[/#]", ""), "") AS ?TermId)
           BIND(STRBEFORE(?TermId, "_") AS ?Ontology)
         }
       valqual:
