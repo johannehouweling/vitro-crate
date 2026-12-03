@@ -2619,20 +2619,31 @@ def _remove_child(node: Any, key: str, child_id: str) -> None:
             del node[key]
 
 
+# What ARCtrl, the ISA RO-Crate reference implementation, accepts in a Study's or an
+# Assay's identifier (an ARC names its folders by them). Anything else is written "_".
+_ISA_IDENTIFIER_REFUSED = re.compile(r"[^A-Za-z0-9_\- ]")
+
+
+def _isa_safe(text: str) -> str:
+    """*text* as a Study or Assay identifier an ISA RO-Crate reader accepts (#918)."""
+    return _ISA_IDENTIFIER_REFUSED.sub("_", text)
+
+
 def _isa_identifier(entity: Entity, parent_identifier: str | None, level: str) -> str:
     """A distinct, hierarchical ISA identifier so the levels never collide.
 
     The identifier nests under its parent and embeds the level
-    (``FAB-2026`` → ``FAB-2026/study-study_1`` → ``…/assay-assay_1``), keeping each
+    (``FAB-2026`` → ``FAB-2026_study-study_1`` → ``…_assay-assay_1``), keeping each
     a single, non-empty string. ISA requires a non-empty identifier; the bare
     entity_id alone collides when the Investigation/Study/Assay were drafted with
     the same accession, and a Study and an Assay sharing an entity_id under the
-    same parent would still collide without the level prefix.
+    same parent would still collide without the level prefix. The levels are
+    joined with ``_``, as ``/`` is refused (:func:`_isa_safe`).
     """
     slug = _slug(entity.entity_id)
     base = f"{level}-{slug}" if slug else level
     parent = (parent_identifier or "").rstrip("/")
-    return f"{parent}/{base}" if parent and parent != "." else base
+    return _isa_safe(f"{parent}_{base}" if parent and parent != "." else base)
 
 
 def _is_file_node(node: Any) -> bool:
@@ -2795,9 +2806,10 @@ def _add_structural(state: CrateState, crate: ROCrate, idx: dict[str, Any]) -> N
     isa_skip = (*_AGENT_REFERENCE_FIELDS, *_identifier_terms())
     # A Study or an Assay with a folder of its own is that folder (#852): a
     # directory Dataset, which ro-crate-py walks, whose identifier is the folder's
-    # path unless another level already states that one. One without a folder
-    # keeps the hierarchical descriptor, an Assay's nested under its Study's
-    # descriptor whether or not that Study has a folder.
+    # path, written as an ISA RO-Crate reader takes it (#918), unless another level
+    # already states that one. One without a folder keeps the hierarchical
+    # descriptor, an Assay's nested under its Study's descriptor whether or not that
+    # Study has a folder.
     folders = dataset_folders(state)
     stated = {root_ident}
     descriptors: dict[str, str] = {}
@@ -2810,7 +2822,10 @@ def _add_structural(state: CrateState, crate: ROCrate, idx: dict[str, Any]) -> N
             **_scalar_props(st, skip=isa_skip),
         }
         descriptor = _isa_identifier(st, nest_ident, "study")
-        props["identifier"] = folder if folder and folder not in stated else descriptor
+        safe_folder = _isa_safe(folder) if folder else ""
+        props["identifier"] = (
+            safe_folder if safe_folder and safe_folder not in stated else descriptor
+        )
         stated.add(props["identifier"])
         node = crate.add(
             Dataset(crate, dest_path=folder, properties=props)
@@ -2835,8 +2850,11 @@ def _add_structural(state: CrateState, crate: ROCrate, idx: dict[str, Any]) -> N
             or (parent is not root and parent.get("identifier"))
             or nest_ident
         )
+        safe_folder = _isa_safe(folder) if folder else ""
         props["identifier"] = (
-            folder if folder and folder not in stated else _isa_identifier(asy, above, "assay")
+            safe_folder
+            if safe_folder and safe_folder not in stated
+            else _isa_identifier(asy, above, "assay")
         )
         stated.add(props["identifier"])
         node = crate.add(

@@ -243,7 +243,7 @@ class TestTheRootIdentifierStaysAString:
         doc = _doc(state)
         study = next(n for n in doc["@graph"] if "Study" in str(n.get("additionalType")))
         assert isinstance(study["identifier"], str)
-        assert study["identifier"].startswith("S-VHPS26/")
+        assert study["identifier"].startswith("S-VHPS26_")
 
 
 class TestTheAgentsOwnAnswerIsNotDeleted:
