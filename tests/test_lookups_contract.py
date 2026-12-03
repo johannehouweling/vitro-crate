@@ -475,6 +475,11 @@ class TestAOPWikiContract:
         assert rel["@type"] == "KeyEventRelationship"
         assert "upstream_event" in rel
         assert "downstream_event" in rel
+        # A link is the page a person opens, not the API the lookup read (#908).
+        assert result["aop"]["url"] == "https://aopwiki.org/aops/610"
+        assert mie["url"] == "https://aopwiki.org/events/888"
+        assert all(e["url"] == e["@id"] for e in result["events"])
+        assert all(r["url"] == r["@id"] for r in result["relationships"])
 
     @responses.activate
     def test_not_found_returns_empty(self):

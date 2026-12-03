@@ -61,7 +61,7 @@ def _serial_assemble(aop_data: dict, event_details: dict[str, dict]) -> list[dic
                     ev.get("event_type", ""), ev.get("event_type", "")
                 ),
                 "identifier": str(eid),
-                "url": f"{aopwiki._event_url(eid)}.json",
+                "url": aopwiki._event_url(eid),
             }
             entity.update(event_details.get(str(eid), {}))
             events.append(entity)

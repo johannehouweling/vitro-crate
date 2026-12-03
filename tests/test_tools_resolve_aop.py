@@ -805,7 +805,7 @@ class TestLinkAssayToAKeyEventOfThePathway:
             "name": "Mitochondrial dysfunction",
             "eventType": "Key Event",
             "identifier": "177",
-            "url": "https://aopwiki.org/events/177.json",
+            "url": "https://aopwiki.org/events/177",
             "short_name": "Event 177",
             "biologicalOrganization": "Cellular",
         }
