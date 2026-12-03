@@ -36,8 +36,9 @@ There is **one build: the ReAct loop** ([D15](docs/adr/D15-the-react-loop-is-the
 
 1. **Initialization**, before the loop: scan the approved input folder, classify every file
    (`metadata` / `protocol` / `raw_data_file` / `processed_data_file`), rank the readable
-   documents, read the licence, DOI, title, accession, funding, ORCIDs and ROR ids the deposit
-   itself declares, and read its studies and assays from the folder tree.
+   documents, read the licence, DOI, title, accession, funding, ORCIDs, ROR ids and authors'
+   e-mail addresses and roles the deposit itself declares, and read its studies and assays from
+   the folder tree.
    → [initialization](docs/design/initialization.md)
 2. **The loop** drafts entities through the [toolbox](docs/design/toolbox.md) into
    `CrateState`, the single serializable source of truth ([CrateState](docs/design/crate-state.md)).
