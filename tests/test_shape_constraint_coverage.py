@@ -11,6 +11,7 @@ conforming crate the way that constraint forbids:
 * ``sh:in`` / ``sh:or``                      -> an IRI outside the list
 * ``sh:pattern`` on a property               -> a value the pattern refuses
 * ``sh:disjoint``                            -> the value of the property it must differ from
+* ``sh:nodeKind sh:IRI``                     -> text where a term is asked for
 * ``sh:pattern`` on the node itself          -> an @id the pattern refuses
 * ``sh:or`` of patterns on the node          -> per member: an @id in that member's
                                                 namespace its pattern refuses, or a
@@ -123,6 +124,8 @@ def _kind(g: Graph, prop) -> str:
         return "bad_value"
     if g.value(prop, SH.disjoint) is not None:
         return "same_value"
+    if g.value(prop, SH.nodeKind) == SH.IRI:
+        return "literal"
     return "unsupported"
 
 
@@ -289,8 +292,19 @@ def _state() -> CrateState:
     s.add_entity(_ent(aop, "AdverseOutcomePathway", name="AOP 42"))
     s.add_entity(_ent(ke, "KeyEvent", name="KE 1234"))
     s.add_entity(_ent("study_1", "Study", name="Deiodinase study", aop=aop))
+    # What the assay measures and how, as the BAO terms a build drafts for them.
+    s.add_entity(_ent(BAO_ENDPOINT, "DefinedTerm", name="endpoint"))
+    s.add_entity(_ent(BAO_INSTRUMENT, "DefinedTerm", name="detection instrument"))
     s.add_entity(
-        _ent("assay_1", "Assay", name="Deiodinase Assay", key_event=ke, study_id="study_1")
+        _ent(
+            "assay_1",
+            "Assay",
+            name="Deiodinase Assay",
+            key_event=ke,
+            study_id="study_1",
+            measurementMethod=BAO_ENDPOINT,
+            measurementTechnique=BAO_INSTRUMENT,
+        )
     )
     # Identified by its PubChem address, with the CAS, PubChem CID and DTXSID
     # PropertyValues the build writes for a chemical. The shapes read the form of
@@ -410,7 +424,11 @@ def _state() -> CrateState:
 
 # A well-formed term in each ontology namespace the build does not describe on its
 # own, so every ontology-term shape has a node to perturb.
+BAO_ENDPOINT = "http://www.bioassayontology.org/bao#BAO_0000179"
+BAO_INSTRUMENT = "http://www.bioassayontology.org/bao#BAO_0000697"
 _ONTOLOGY_TERMS = {
+    BAO_ENDPOINT: "endpoint",
+    BAO_INSTRUMENT: "detection instrument",
     "http://purl.obolibrary.org/obo/CHEBI_23367": "molecular entity",
     "http://purl.obolibrary.org/obo/CL_0000062": "osteoblast",
     "http://purl.obolibrary.org/obo/GO_0030154": "cell differentiation",
@@ -635,6 +653,9 @@ def _mutate(doc: dict, case: Case) -> str:
         others = [k for k in _keys_for(doc, case.other) if k in node]
         assert keys and others, f"{case}: the focus node carries no {case.path} or {case.other}"
         node[keys[0]] = node[others[0]]
+    elif case.kind == "literal":
+        assert keys, f"{case}: the focus node carries no {case.path} to write as text"
+        node[keys[0]] = "described in words"
     elif case.kind == "bad_id":
         # Still in the namespace the target selects, so the shape still reaches
         # it; no registry's identifier ends in "!".
