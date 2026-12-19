@@ -390,7 +390,8 @@ so its CSVW `tableSchema` stays attached. The schema has 10 columns — `well_id
 `experiment`, `technical_replicate`, `control` — each with `datatype` and `propertyUrl`, and a
 `valueUrl` resolving cell-line/compound to their in-crate ids; missing cells are empty.
 `_CONDITION_TABLE_HEADER` derives from `_CONDITION_TABLE_COLUMNS`, so header and schema cannot
-drift. A `valueUrl` claims every row, so a column with ≥2 distinct values drops it
+drift. A `valueUrl` claims every row, so a column has one only when its step used exactly one
+Sample or compound (#938), and a column with ≥2 distinct values drops it
 (`data_content.condition_table_multivalued_columns`; D5, #408). `propertyUrl`/`valueUrl` are
 `{@id}` references, because the base profile flags an IRI used as a string when it is also a
 described entity. Unlike a step's results, the condition table is declared before rows land: it
