@@ -3104,9 +3104,9 @@ def _step_for_protocol(haystack: str) -> str:
 
 
 def _assay_protocol_documents(
-    state: CrateState, assay_id: Any, idx: dict[str, Any], ptype: str
+    state: CrateState, proc: Entity, idx: dict[str, Any], ptype: str
 ) -> list[Any]:
-    """The protocol documents *this assay* ships for *ptype*, in deposit order.
+    """The protocol documents *proc*'s assay ships for a step of kind *ptype*, in deposit order.
 
     Scoped by the Assay's own ``hasPart`` — which already lists its documents —
     rather than by matching folder names, so an assay never borrows a sibling's
@@ -3117,13 +3117,26 @@ def _assay_protocol_documents(
     where a *cell line* has to disambiguate between candidates; here there is no
     subject to be ambiguous about.
 
+    A document goes to one step of its kind. Where the assay has several (reads
+    counted, then a DESeq2 script, in S-VHPS20), it goes to the step whose
+    ``labprotocol`` names it, and to none where none does: two steps a document
+    could describe are evidence for neither (D5).
+
     Nothing is minted: a document is claimed only if it is already a
     LabProtocol-typed node in the crate, which means the deposit shipped the file
     (D17).
     """
+    assay_id = proc.fields.get("assay_id")
     if not assay_id:
         return []
     wanted = str(assay_id)
+    kin = [
+        p
+        for p in state.list_entities("LabProcess")
+        if str(p.fields.get("assay_id")) == wanted
+        and (p.fields.get("process_type") or p.fields.get("additionalType") or "") == ptype
+    ]
+    named = {n.id for n in _resolve_many(idx, _first_of(proc.fields, _PROTOCOL_ALIASES))}
     parts: list[Any] = []
     for assay in state.list_entities("Assay"):
         if assay.entity_id != wanted:
@@ -3145,7 +3158,7 @@ def _assay_protocol_documents(
         haystack = f"{nid} {node.get('name') or ''}"
         # A script is analysis because of what it is, whatever it is called (#786).
         step = "DataAnalysis" if "SoftwareSourceCode" in types else _step_for_protocol(haystack)
-        if step != ptype:
+        if step != ptype or (len(kin) > 1 and nid not in named):
             continue
         seen.add(nid)
         out.append(node)
@@ -4156,7 +4169,7 @@ def _add_processes(
             # DataAnalysis legitimately comes up empty on the real deposit — no
             # document there covers that step — so those steps follow what was
             # named, or keep a record based on nothing (D17).
-            deposited = _assay_protocol_documents(state, f.get("assay_id"), idx, ptype)
+            deposited = _assay_protocol_documents(state, proc, idx, ptype)
         assay_key = f.get("assay_id")
         lines = _culture_cell_lines(f, idx, name) if ptype == "TestSystemPreparation" else []
         if ptype == "TestSystemPreparation" and len(lines) > 1 and not f.get("co_culture"):
