@@ -3903,7 +3903,8 @@ def _chain_processes(built: list[tuple[Any, str, Any]]) -> None:
       an exposure intervened** is redirected to the exposed sample. A readout
       naming anything else is left alone, and so is one in an assay with **no**
       exposure at all — a characterisation run measures the culture, and that is
-      the truth rather than the defect.
+      the truth rather than the defect. An ``input`` linked beside the drafted
+      object is added back afterwards (:func:`_keep_linked_readout_inputs`).
     * **A Sample in an analysis's object** is the wrong KIND for the slot, which
       the profile describes as the raw/condition data being analysed, so it is
       replaced by the files the readout produced. A File the drafter named is the
@@ -3972,6 +3973,28 @@ def _chain_processes(built: list[tuple[Any, str, Any]]) -> None:
 def _set_refs(node: Any, prop: str, entities: list[Any]) -> None:
     """Replace ``node[prop]`` with references to *entities*."""
     node[prop] = [{"@id": getattr(e, "id", e)} for e in entities]
+
+
+def _keep_linked_readout_inputs(state: CrateState, idx: dict[str, Any]) -> None:
+    """Keep what was linked to a readout as its ``input`` beside its drafted object.
+
+    A step reads ``samples``, then ``object``, then ``input``, so an ``input`` linked
+    next to the object the chain drafted was read by nothing, and
+    :func:`_chain_processes` then redirected the readout to the exposed sample alone.
+    Such a link names material the readout measured as well (S-VHPS20 sequenced its
+    unexposed day-0 progenitors beside the exposed cultures), so it is added once
+    that pass is done: the exposed sample joins it rather than replacing it. A
+    readout whose only input is the linked one is corrected like a drafted one.
+    """
+    for proc in state.list_entities("LabProcess"):
+        f = proc.fields
+        if (f.get("process_type") or f.get("additionalType")) != "EndpointReadout":
+            continue
+        if not (_resolve_many(idx, f.get("samples")) or _resolve_many(idx, f.get("object"))):
+            continue
+        node = _node_for(idx, proc)
+        for linked in _resolve_many(idx, f.get("input")) if node is not None else []:
+            _append_unique(node, "input", linked)
 
 
 def _widen_to_every_cultured_line(
@@ -4236,6 +4259,7 @@ def _add_processes(
     _execute_documents(crate, followed)
     _place_protocols(state, idx, protocol_use)
     _chain_processes(built)
+    _keep_linked_readout_inputs(state, idx)
     _floor_readout_objects(crate, built)
 
 
