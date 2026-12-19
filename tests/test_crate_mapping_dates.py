@@ -10,6 +10,8 @@ passed). All assertions read the assembled ``@graph`` (no disk write).
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from rocrate.rocrate import ROCrate
 
 from builder.state import CrateState
@@ -72,3 +74,11 @@ class TestRootDatesAbsent:
         assert root.get("datePublished"), (
             "datePublished is auto-set by ro-crate-py regardless of our date fields"
         )
+
+
+class TestRootVersion:
+    def test_root_version_is_the_day_the_crate_is_written(self, monkeypatch):
+        # The crate's version is the day it was written, the stamp bsmeta also
+        # puts on the deposited zip (S-VHPS16_rocrate_20261219.zip).
+        monkeypatch.setattr("builder.config.now", lambda: datetime(2026, 12, 19, 23, 30))
+        assert _root(CrateState()).get("version") == "2026.12.19"
