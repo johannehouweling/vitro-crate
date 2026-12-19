@@ -922,6 +922,44 @@ class TestTheChainFlowsThroughTheExposure:
             f"the cultured sample must no longer be the readout's object: {consumed}"
         )
 
+    def test_an_input_linked_beside_the_drafted_object_stays(self) -> None:
+        """S-VHPS20 sequenced its unexposed day-0 progenitors beside the exposed
+        cultures and linked them as the readout's input: the exposed sample joins
+        them instead of replacing them."""
+        from builder.tools.provenance import link
+
+        state, assay_id = _scaffold()
+        draft_process_chain(state, assay_id, chain=_FULL_CHAIN)
+        by_type = _processes_by_subtype(state)
+        cultured_id = next(iter(_ref_ids(by_type["TestSystemPreparation"][0].fields.get("result"))))
+        link(state, by_type["EndpointReadout"][0].entity_id, "input", cultured_id)
+
+        graph = self._built_graph(state)
+        consumed = self._in_ids(self._process(graph, "EndpointReadout"))
+        cultured = self._out_ids(self._process(graph, "TestSystemPreparation"))
+        assert cultured <= consumed, f"the linked input was dropped: {consumed}"
+        assert consumed & self._out_ids(self._process(graph, "Exposure")), (
+            f"the exposed sample must be added beside it: {consumed}"
+        )
+
+    def test_a_readout_wired_to_the_culture_by_input_alone_is_still_redirected(self) -> None:
+        """Without a drafted object the link IS the readout's wiring, and the
+        culture it names is the star of #650, not material measured besides."""
+        from builder.tools.provenance import link
+
+        state, assay_id = _scaffold()
+        draft_process_chain(state, assay_id, chain=_FULL_CHAIN)
+        by_type = _processes_by_subtype(state)
+        cultured_id = next(iter(_ref_ids(by_type["TestSystemPreparation"][0].fields.get("result"))))
+        readout = by_type["EndpointReadout"][0]
+        readout.fields.pop("object")
+        link(state, readout.entity_id, "input", cultured_id)
+
+        graph = self._built_graph(state)
+        consumed = self._in_ids(self._process(graph, "EndpointReadout"))
+        assert not consumed & self._out_ids(self._process(graph, "TestSystemPreparation"))
+        assert consumed & self._out_ids(self._process(graph, "Exposure"))
+
     def test_a_star_wired_analysis_is_redirected_to_the_readouts_data(self) -> None:
         state = self._star_wired()
         graph = self._built_graph(state)
