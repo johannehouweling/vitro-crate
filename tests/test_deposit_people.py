@@ -1389,3 +1389,32 @@ class TestASurnameParticleBelongsToTheFamilyName:
         result = verification.verify_identifier(state, person.entity_id, "orcid")
         assert result["verified"] is True
         assert person.fields["orcid"] == LENYA["orcid"]
+
+
+class TestTheDatasetSAuthorsAreThePeopleItsRecordStates:
+    """S-VHPS26's record names one author, and its crate named six: every Person became
+    an author of the dataset, the co-authors of the article it cites too."""
+
+    def test_a_cited_article_s_co_author_is_not_an_author_of_the_dataset(self) -> None:
+        state = CrateState()
+        state.metadata.people = [
+            {"name": "Fabian Wagenaars", "orcid": "0000-0003-4766-7358"},
+            {"name": "Conny van Oostrom", "email": "conny.van.oostrom@rivm.nl"},
+        ]
+        for entity_id, fields in (
+            # His ORCID record names him otherwise: the iD is what makes him the one stated.
+            ("person_wagenaars", {"name": "F.M.A. Wagenaars", "orcid": "0000-0003-4766-7358"}),
+            ("person_van_oostrom", {"name": "Conny van Oostrom"}),
+            ("person_hamers", {"name": "Timo Hamers", "orcid": "0000-0002-5733-3290"}),
+        ):
+            state.add_entity(Entity(entity_id=entity_id, type="Person", fields=fields))
+        article = {"name": "Two novel in vitro assays", "author": ["person_wagenaars", "person_hamers"]}
+        state.add_entity(Entity(entity_id="pub_oatp1c1", type="Publication", fields=article))
+
+        graph = _graph(state)
+        people = {n["name"]: n["@id"] for n in _typed(graph, "Person")}
+        root = next(n for n in graph if n["@id"] == "./")
+        stated = {people["F.M.A. Wagenaars"], people["Conny van Oostrom"]}
+        assert set(_ids(root, "author")) == stated
+        cited = next(n for n in graph if n.get("@type") == "ScholarlyArticle")
+        assert people["Timo Hamers"] in _ids(cited, "author")

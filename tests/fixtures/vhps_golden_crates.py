@@ -59,6 +59,9 @@ def build_state(spec: VhpsStudySpec) -> CrateState:
     state.metadata.title = spec.title
     state.metadata.description = spec.description
     state.metadata.accession = spec.accession
+    # The study's record states its author, and the record is what makes him the
+    # dataset's author (initialize reads it as metadata.people).
+    state.metadata.people = [{"name": spec.author_name, "orcid": spec.author_orcid}]
 
     # ISA backbone: Investigation → Study → Assay.
     state.add_entity(
