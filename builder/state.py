@@ -679,10 +679,11 @@ class CrateMetadata:
     # funder as that Organization.
     grants: dict[str, dict[str, str]] = field(default_factory=dict)
     # The people and organisations the deposit identifies, as it states them: one
-    # ``{"name": <name>, "orcid": <ORCID iD>}`` per person and one ``{"name": <name>,
-    # "ror": <ROR id>}`` per organisation, and nothing else of them. Drafting a Person
-    # or an Organization of exactly that name takes the identifier once its registry
-    # confirms it.
+    # ``{"name": <name>, "orcid": <ORCID iD>}`` per person, with the ``email`` and
+    # ``jobTitle`` an author section states (an author without an ORCID is kept for
+    # those), and one ``{"name": <name>, "ror": <ROR id>}`` per organisation. Drafting
+    # a Person or an Organization of exactly that name takes the identifier once its
+    # registry confirms it, and a Person the e-mail address and the role.
     people: list[dict[str, str]] = field(default_factory=list)
     organizations: list[dict[str, str]] = field(default_factory=list)
     input_path: str | None = None

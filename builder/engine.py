@@ -509,15 +509,17 @@ def _read_declared_funding(engine: AgentEngine) -> None:
 def _people_text(declared: tuple[list[dict[str, str]], list[dict[str, str]]]) -> str:
     """Declared identifiers counted: ``the identifiers of its people (8 ORCID, 2 ROR)``."""
     people, organizations = declared
-    return f"the identifiers of its people ({len(people)} ORCID, {len(organizations)} ROR)"
+    orcids = sum(1 for person in people if person.get("orcid"))
+    return f"the identifiers of its people ({orcids} ORCID, {len(organizations)} ROR)"
 
 
 def _read_declared_people(engine: AgentEngine) -> None:
     """Read the ORCID and the ROR id the deposit states for its people, as its funding is read.
 
     Nothing read them, so a person or an organisation the deposit identifies was named
-    in the crate by a local id made from their name. Only the name and the identifier
-    are kept. Nobody is drafted and no registry is asked here: drafting a person or an
+    in the crate by a local id made from their name. The name, the identifier and an
+    author's e-mail address and role are kept (:func:`extract_deposit_people`). Nobody
+    is drafted and no registry is asked here: drafting a person or an
     organisation of that name is what takes the identifier, once its registry confirms
     it. What a resumed session already holds is left alone.
     """
