@@ -1236,3 +1236,28 @@ class TestTheExposureConsumesWhereThePreparationEnded:
         assert self._in_ids(self._step(by_id, "Dose")) == {transfected}, (
             "the exposure consumes the generic step's Sample it was drafted on"
         )
+
+
+def test_a_step_keeps_its_description_in_the_written_crate(tmp_path) -> None:
+    """What the drafter states a step did is written on its LabProcess (#934)."""
+    import json
+
+    from builder.tools.builder import export_crate
+
+    state, assay_id = _scaffold()
+    chain = copy.deepcopy(_FULL_CHAIN)
+    for step in chain:
+        hints = step["hints"]
+        assert isinstance(hints, dict)
+        hints["description"] = f"{step['process_type']} as stated."
+    draft_process_chain(state, assay_id, chain=chain)
+
+    assert export_crate(state, str(tmp_path), embed_report=False, validate=False)["success"]
+    graph = json.loads((tmp_path / "ro-crate-metadata.json").read_text())["@graph"]
+    described = {n["name"]: n.get("description") for n in graph if "LabProcess" in _types(n)}
+    assert described == {
+        "Seed": "TestSystemPreparation as stated.",
+        "Dose": "Exposure as stated.",
+        "Read": "EndpointReadout as stated.",
+        "Analyse": "DataAnalysis as stated.",
+    }

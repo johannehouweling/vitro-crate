@@ -4274,6 +4274,9 @@ def _add_processes(
         for node in nodes:
             followed.append((node, stated or {}))
             _add_named_parameters(crate, node, f.get("parameters"))
+            # No constructor takes the step's own description, so it is written here (#934).
+            if f.get("description"):
+                node["description"] = f["description"]
             _wire_process_node(
                 state,
                 crate,
