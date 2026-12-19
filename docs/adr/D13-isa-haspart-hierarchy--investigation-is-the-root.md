@@ -38,7 +38,9 @@ reader drafts nobody. `draft_person` (and a publication's author) takes the ORCI
 its name once the record resolves with the same family name; `draft_organization` takes the ROR id
 once `fetch_ror_by_id` returns it. A name given two ids gets neither; an entity already holding the
 id is amended first, so no two share an address. No ROR id comes from a name alone, except a
-declared funder's exact registered name.
+declared funder's exact registered name. The people the record states are the root's `author`s,
+each the Person of that ORCID iD, else of that name; a Person it does not state, such as a cited
+article's co-author, is not one.
 
 **`_add_structural`** (`builder/tools/_crate_mapping.py`):
 

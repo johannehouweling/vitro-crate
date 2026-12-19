@@ -2304,7 +2304,6 @@ def _add_leaves(
             if refs:
                 node[prop] = refs if len(refs) > 1 else refs[0]
         _wire_job_title(crate, node, person.fields.get("jobTitle"), idx)
-        crate.root_dataset.append_to("author", node)
 
     # Two chemicals that mint one @id are one molecule and one node: two names
     # the Compound Wiki holds as one item (`_written_as_one`).
@@ -3418,10 +3417,12 @@ def _is_root_contact(root: Any, value: Any, idx: dict[str, Any]) -> bool:
 def _wire_root_attribution(state: CrateState, crate: ROCrate, idx: dict[str, Any]) -> None:
     """Put crate-level attribution on the Root Data Entity.
 
-    ``author`` on the root is populated from every drafted ``Person``, which
-    answers "who is named in this crate" — not "who is responsible for this
-    dataset". ``publisher`` / ``creator`` / ``contactPoint`` answer the second
-    question, and a crate without them credits nobody a registry can resolve.
+    ``author`` is the people the deposit's record states (``metadata.people``), in
+    its order, each the Person :func:`_is_stated` finds for them. It is never
+    everyone the crate describes: the co-authors of an article it cites are that
+    article's (#936). A deposit without a record states no author.
+    ``publisher`` / ``creator`` / ``contactPoint`` say who is responsible for the
+    dataset, and a crate without them credits nobody a registry can resolve.
 
     Each value is an entity id or a resolvable IRI (ORCID / ROR), wired through
     the shared resolver so a bare identifier still emits a proper reference.
@@ -3444,6 +3445,24 @@ def _wire_root_attribution(state: CrateState, crate: ROCrate, idx: dict[str, Any
     ):
         if value:
             _wire_reference(crate.root_dataset, prop, value, idx)
+    people = state.list_entities("Person")
+    for stated in m.people:
+        for person in people:
+            if _is_stated(person, stated) and (node := _node_for(idx, person)) is not None:
+                _append_unique(crate.root_dataset, "author", node)
+
+
+def _is_stated(person: Entity, stated: dict[str, str]) -> bool:
+    """Whether *person* is the one a deposit's record states as *stated*.
+
+    By the ORCID iD where both have one, else by the name whatever its case and
+    spacing: the ORCID record may spell the name otherwise than the deposit does.
+    """
+    orcids = [_bare_orcid(v) for v in (person.fields.get("orcid"), stated.get("orcid")) if v]
+    if len(orcids) == 2:
+        return orcids[0] == orcids[1]
+    name = " ".join(str(stated.get("name") or "").split()).casefold()
+    return bool(name) and name == " ".join(str(person.fields.get("name") or "").split()).casefold()
 
 
 # Per-vendor documentation-URL patterns. Keyed by LiteLLM's ``litellm_provider``
