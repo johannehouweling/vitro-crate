@@ -1544,8 +1544,10 @@ class CrateState:
         """Finalise the generator record for export: identity, timing, cost.
 
         Called by ``export_crate`` so every written crate carries how it was made.
-        Preserves what only the run knows — the accumulated token counts and the
-        build architecture the entrypoint stamped on ``self.generator`` (#772) —
+        Preserves what only the run knows — the accumulated token counts, the
+        build architecture the entrypoint stamped on ``self.generator`` (#772) and
+        the model an earlier export of the run recorded, which a re-export from a
+        script that never read the configured model would otherwise replace —
         and fills in what can only be known at the end: the end time, the elapsed
         wall-clock since ``created_at``, and the money the run cost.
 
@@ -1577,6 +1579,9 @@ class CrateState:
             architecture=arm,
             settings=settings or None,
         )
+        if prior.model:
+            info.provider, info.model = prior.provider, prior.model
+            info.drafter_model, info.api_host = prior.drafter_model, prior.api_host
         info.input_tokens = prior.input_tokens
         info.model_seconds = prior.model_seconds
         info.output_tokens = prior.output_tokens

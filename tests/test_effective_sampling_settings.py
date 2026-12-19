@@ -114,3 +114,15 @@ def test_stamp_generator_records_effective_settings(monkeypatch: pytest.MonkeyPa
     assert settings["max_history_tokens"] == "9000"
     assert settings["reasoning_effort"] == "high"
     assert "temperature" not in settings
+
+
+def test_a_re_export_keeps_the_model_of_the_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Re-exporting a saved session from a script that never read the configured model
+    must not credit, and price, the run to the default model."""
+    _clean_env(monkeypatch)
+    monkeypatch.setenv("VITRO_OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("VITRO_OPENAI_MODEL", "gpt-5.6-luna")
+    state = CrateState()
+    state.stamp_generator()
+    monkeypatch.delenv("VITRO_OPENAI_MODEL")
+    assert state.stamp_generator().model == "gpt-5.6-luna"
