@@ -153,6 +153,29 @@ class TestAStepExecutesTheDocumentsItFollows:
         assert script["intendedUse"] == {"@id": DATA_TRANSFORMATION}
         assert _ids(nodes["#LabProcess_read"]["executesLabProtocol"]) == [SOP]
 
+    def test_a_script_goes_to_the_analysis_that_names_it(self):
+        """S-VHPS20 counts the reads, then compares the groups with a DESeq2 script:
+        the script is the protocol of the step that names it, not of both."""
+        state = _state()
+        _file(state, "script", "assay/deseq2.R", assay="assay_1")
+        _step(state, "count", "DataAnalysis")
+        _step(state, "compare", "DataAnalysis", labprotocol="script")
+        nodes = _nodes(state)
+        assert _ids(nodes["#LabProcess_compare"]["executesLabProtocol"]) == ["assay/deseq2.R"]
+        assert _ids(nodes["#LabProcess_count"]["executesLabProtocol"]) == [
+            "#LabProcess_count_protocol"
+        ]
+        assert "isBasedOn" not in nodes["#LabProcess_count_protocol"]
+
+    def test_a_script_two_analyses_could_follow_goes_to_neither_unnamed(self):
+        """Two steps a document could describe are evidence for neither (D5); naming
+        it as one step's ``labprotocol`` settles it."""
+        state = _state()
+        _file(state, "script", "assay/deseq2.R", assay="assay_1")
+        _step(state, "count", "DataAnalysis")
+        _step(state, "compare", "DataAnalysis")
+        assert "assay/deseq2.R" not in _executed(_nodes(state))
+
     def test_a_culture_executes_the_document_of_its_line(self):
         state = _state()
         _document(state, "culture", "cell_line_protocols/cell culture protocol SK-N-AS.docx")

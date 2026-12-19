@@ -30,8 +30,10 @@ protocol **by content** (`document_discovery.classification_of`; source code by 
 and its path is about **that kind of step** and names **exactly one** subject.
 
 Ambiguity resolves to nothing (D5): two candidates, or one naming two subjects, is evidence for
-neither. A `SoftwareSourceCode` protocol in an assay's `hasPart` is the DataAnalysis's; the tox
-profile SHOULD-checks that each DataAnalysis executes one or a record based on one (#786),
-answered by `labprotocol` (`validation.answering_field`). No cue routes a document to the
-Exposure. Culture documents are keyed on the **cell line**, not the assay, so every assay growing a
-line follows one entity and no composite is invented; each is also `hasPart` of its Study.
+neither. A document goes to one step of its kind: where an assay has several, to the one whose
+`labprotocol` names it, else to none. A `SoftwareSourceCode` protocol in an assay's `hasPart` is
+the DataAnalysis's; the tox profile SHOULD-checks that each DataAnalysis executes one or a record
+based on one (#786), answered by `labprotocol` (`validation.answering_field`). No cue routes a
+document to the Exposure. Culture documents are keyed on the **cell line**, not the assay, so every
+assay growing a line follows one entity and no composite is invented; each is also `hasPart` of its
+Study.
