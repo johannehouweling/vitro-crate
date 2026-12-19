@@ -1550,10 +1550,8 @@ def _known_file_size(state: CrateState, fe: Entity, input_path: str | None) -> i
         except (TypeError, ValueError):
             pass  # a malformed value is replaced below, not propagated
 
-    dest = _file_dest(fe)
-    for fc in getattr(state, "scanned_files", []) or []:
-        if fc.size and (fc.filename == Path(dest).name or str(fc.path).endswith(dest)):
-            return int(fc.size)
+    if (fc := _scan_record(state, fe, input_path)) is not None:
+        return int(fc.size)
 
     source = _file_source(fe, input_path)
     if source:
@@ -1568,8 +1566,7 @@ def _known_file_size(state: CrateState, fe: Entity, input_path: str | None) -> i
 def _scanned_class(state: Any, fe: Entity) -> str | None:
     """What the scan called this file, or ``None`` if it holds no record of it.
 
-    Matched the way :func:`_known_file_size` matches — by base name, or by the
-    inventory path ending with the crate-relative destination — because the two
+    The record is :func:`_scan_record`'s, as for :func:`_known_file_size`: the two
     answer questions about the same file from the same inventory.
 
     :func:`~builder.tools.document_discovery.classification_of` is the accessor
@@ -1579,11 +1576,29 @@ def _scanned_class(state: Any, fe: Entity) -> str | None:
     """
     from builder.tools.document_discovery import classification_of
 
+    input_root = state.metadata.input_path
+    fc = _scan_record(state, fe, input_root)
+    return classification_of(fc, input_root=input_root or "") if fc is not None else None
+
+
+def _scan_record(state: Any, fe: Entity, input_path: str | None) -> Any:
+    """The scan's record of the file *fe* describes, or ``None`` if it holds none.
+
+    The record at the file's own path, the destination
+    :func:`~builder.tools.provenance._scanned_dest` gives a scanned file, else the
+    scan's only file of that name. A file of that name elsewhere is another file:
+    S-VHPS28 has a README.txt in every assay folder, and each took the size of the
+    one at the top of the deposit (#940).
+    """
+    from builder.tools.provenance import _scanned_dest
+
     dest = _file_dest(fe)
-    for fc in getattr(state, "scanned_files", []) or []:
-        if fc.filename == Path(dest).name or str(fc.path).endswith(dest):
-            return classification_of(fc, input_root=state.metadata.input_path or "")
-    return None
+    scanned = getattr(state, "scanned_files", []) or []
+    namesakes = [fc for fc in scanned if fc.filename == Path(dest).name]
+    for fc in namesakes:
+        if _scanned_dest(fc.path, fc.filename, input_path) == dest:
+            return fc
+    return namesakes[0] if len(namesakes) == 1 else None
 
 
 def _file_source(fe: Entity, input_path: str | None) -> str | None:

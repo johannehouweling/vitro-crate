@@ -84,3 +84,37 @@ class TestItReachesTheGraph:
         ).metadata.generate()["@graph"]
         node = next(n for n in graph if str(n.get("@id", "")).endswith("book.xlsx"))
         assert node.get("contentSize") == "32959"
+
+
+class TestANamesakeIsAnotherFile:
+    """S-VHPS28 has an empty README.txt in every assay folder, and each was described at
+    770 bytes, the size of the README.txt at the top of the deposit (#940)."""
+
+    @pytest.fixture
+    def readmes(self, state):
+        state.metadata.input_path = "/in"
+        for path, size, kind in (
+            ("/in/qAOP/README.txt", 450, "protocol"),
+            ("/in/README.txt", 770, "metadata"),
+            ("/in/qAOP/Assays/CFDA/README.txt", 0, "metadata"),
+        ):
+            state.scanned_files.append(
+                FileClassification(
+                    path=path, filename="README.txt", size=size, mime_type="text/plain",
+                    classification=kind,
+                )
+            )
+        top = _file_entity(state, "file_readme", dest_path="README.txt")
+        assay = _file_entity(state, "file_readme_cfda", dest_path="qAOP/Assays/CFDA/README.txt")
+        return state, top, assay
+
+    def test_each_file_takes_the_size_measured_at_its_own_path(self, readmes):
+        state, top, assay = readmes
+        assert _known_file_size(state, top, "/in") == 770
+        assert _known_file_size(state, assay, "/in") == 0
+
+    def test_each_file_takes_the_class_the_scan_gave_its_own_path(self, readmes):
+        from builder.tools._crate_mapping import _scanned_class
+
+        state, top, _ = readmes
+        assert _scanned_class(state, top) == "metadata"
