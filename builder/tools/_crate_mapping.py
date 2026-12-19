@@ -3732,20 +3732,20 @@ def _build_condition_table_schema(
     The cell-line and compound columns resolve their ``valueUrl`` to the in-crate
     Sample / MolecularEntity id, so a row's value maps to its entity (#94, #180).
 
-    That is a claim about the **whole column** — ``cells[0]`` / ``chems[0]`` stand
-    for every row. It is vacuous while the table is header-only, but once rows
-    exist a multi-compound or multi-cell-line plate makes it false. *multivalued*
-    names the columns the populated CSV shows carrying more than one distinct value
+    That is a claim about the **whole column**: every row maps to that one entity.
+    So a column has it only when the step used exactly one Sample or compound; one
+    of a step that used several has none, rows or not (#938). *multivalued* names
+    the columns the populated CSV shows carrying more than one distinct value
     (:func:`~builder.tools.data_content.condition_table_multivalued_columns`); each
-    one drops its ``valueUrl`` rather than assert an unverified mapping (D5, #408).
-    The guard is per-column: a single-valued ``cell_line`` keeps its claim even when
-    ``compound`` loses one.
+    one drops its ``valueUrl`` too rather than assert an unverified mapping (D5,
+    #408). The guard is per-column: a single-valued ``cell_line`` keeps its claim
+    even when ``compound`` loses one.
     """
     dropped = multivalued or set()
-    value_urls: dict[str, str | None] = {
-        "cell_line": None if "cell_line" in dropped else (_node_id(cells[0]) if cells else None),
-        "compound": None if "compound" in dropped else (_node_id(chems[0]) if chems else None),
-    }
+    value_urls: dict[str, str | None] = {}
+    for column, nodes in (("cell_line", cells), ("compound", chems)):
+        ids = {_node_id(node) for node in nodes}
+        value_urls[column] = ids.pop() if len(ids) == 1 and column not in dropped else None
     return _build_csvw_schema(
         crate,
         schema_id=f"#{exp_slug}_condition_table_schema",
@@ -3773,9 +3773,9 @@ def _synth_condition_table(
     Samples it describes. A header-only placeholder CSV is materialised so the File
     is valid in-payload, and the table is described by a typed CSVW schema
     (``tableSchema`` + ``conformsTo`` → a ``csvw:Schema`` whose columns carry
-    datatype/propertyUrl, with the cell-line/compound columns resolving to their
-    entity ids via ``valueUrl``; #94). ``populate_condition_table`` writes the
-    per-well rows.
+    datatype/propertyUrl, with the cell-line/compound column resolving to its entity
+    id via ``valueUrl`` where the step used one; #94, #938).
+    ``populate_condition_table`` writes the per-well rows.
     """
     rel = _condition_table_rel(exp_pid)
     # Only touch disk when materialising payload for an on-disk export. The

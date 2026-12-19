@@ -685,7 +685,7 @@ class TestValueUrlDropsOnMultivaluedColumn:
 
     _REL = Path("data") / "LabProcess_proc_exp_condition_table.csv"
 
-    def _state(self, compound_ids: list[str]) -> CrateState:
+    def _state(self, compound_ids: list[str], sample_ids: tuple[str, ...] = ("samp_c",)) -> CrateState:
         state = CrateState()
         state.metadata.title = "Exposure crate"
 
@@ -699,7 +699,8 @@ class TestValueUrlDropsOnMultivaluedColumn:
                 )
             )
 
-        add("samp_c", "Sample", name="Cultured CHO-K1")
+        for eid in sample_ids:
+            add(eid, "Sample", name=f"Cultured {eid}")
         for eid in compound_ids:
             add(eid, "MolecularEntity", name=eid)
         add(
@@ -708,12 +709,16 @@ class TestValueUrlDropsOnMultivaluedColumn:
             process_type="Exposure",
             name="Exposure step",
             chemicals=compound_ids,
-            object=["samp_c"],
+            object=list(sample_ids),
         )
         return state
 
     def _export_value_urls(
-        self, out_dir: Path, csv_body: str, compound_ids: list[str]
+        self,
+        out_dir: Path,
+        csv_body: str,
+        compound_ids: list[str],
+        sample_ids: tuple[str, ...] = ("samp_c",),
     ) -> dict[str, str | None]:
         """Pre-populate the condition CSV, export, and read back column valueUrls."""
         import json
@@ -724,7 +729,7 @@ class TestValueUrlDropsOnMultivaluedColumn:
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(csv_body, encoding="utf-8")
 
-        state = self._state(compound_ids)
+        state = self._state(compound_ids, sample_ids)
         state.metadata.output_path = str(out_dir)
         export_crate(state)
 
@@ -763,6 +768,17 @@ class TestValueUrlDropsOnMultivaluedColumn:
         # cell_line is still single-valued, so that claim stands: the guard is
         # per-column, not a blanket retreat.
         assert urls.get("cell_line"), "single-valued cell_line must keep its valueUrl"
+
+    def test_a_step_of_several_compounds_and_samples_maps_no_column_to_one(
+        self, tmp_path: Path
+    ) -> None:
+        """S-VHPS26 exposed its cells to 22 chemicals, and S-VHPS27 three cultured lines;
+        each column mapped every row to the first of them, with no row written (#938)."""
+        urls = self._export_value_urls(
+            tmp_path / "crate", self._HEADER, ["chem_t4", "chem_t3"], ("samp_c", "samp_d")
+        )
+        assert urls.get("compound") is None
+        assert urls.get("cell_line") is None
 
     def test_header_only_table_keeps_its_valueurl(self, tmp_path: Path) -> None:
         """The pre-#408 vacuous case is unchanged — no rows contradict the claim."""
