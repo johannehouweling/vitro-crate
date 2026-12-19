@@ -2283,8 +2283,17 @@ def _add_leaves(
             node.append_to(
                 "identifier", _identifier_pv(crate, "ORCID", _bare_orcid(orcid), "https://orcid.org")
             )
+        # An author can hold several affiliations; `_wire_reference` wires one value,
+        # so each is wired on its own and every one is kept.
         for prop in ("affiliation", "worksFor"):
-            _wire_reference(node, prop, person.fields.get(prop), idx, keep_literal=True)
+            value = person.fields.get(prop)
+            refs: list[Any] = []
+            for item in value if isinstance(value, list) else [value]:
+                wired: dict[str, Any] = {}
+                _wire_reference(wired, prop, item, idx, keep_literal=True)
+                refs.extend(wired.values())
+            if refs:
+                node[prop] = refs if len(refs) > 1 else refs[0]
         _wire_job_title(crate, node, person.fields.get("jobTitle"), idx)
         crate.root_dataset.append_to("author", node)
 
