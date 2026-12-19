@@ -286,6 +286,38 @@ class TestPersonAffiliation:
         assert person is not None
         assert person.get("affiliation") == "Some University"
 
+    def test_every_affiliation_is_referenced(self):
+        """An author with two affiliations references both Organizations, not only the first."""
+        state = CrateState()
+        state.metadata.title = "Affiliation crate"
+        for org_id, name, ror in (
+            ("org_rivm", "RIVM", "01cesdt21"),
+            ("org_uu", "Utrecht University", "04pp8hn57"),
+        ):
+            state.add_entity(
+                Entity(
+                    entity_id=org_id,
+                    type="Organization",
+                    fields={"name": name, "ror": ror},
+                    _provenance=EntityProvenance(created_by="llm"),
+                )
+            )
+        state.add_entity(
+            Entity(
+                entity_id="person_piersma",
+                type="Person",
+                fields={"name": "Aldert H Piersma", "affiliation": ["org_rivm", "org_uu"]},
+                _provenance=EntityProvenance(created_by="llm"),
+            )
+        )
+        graph = _graph(state)
+        person = _node_of_type(graph, "Person")
+        assert person is not None
+        assert person.get("affiliation") == [
+            {"@id": "https://ror.org/01cesdt21"},
+            {"@id": "https://ror.org/04pp8hn57"},
+        ]
+
 
 class TestPublicationAuthors:
     def test_scholarly_article_author_references_persons(self):
