@@ -1859,6 +1859,11 @@ def _populate_root_and_conformance(state: CrateState, crate: ROCrate) -> None:
         crate.root_dataset["releaseDate"] = m.release_date
     if m.date_modified:
         crate.root_dataset["dateModified"] = m.date_modified
+    # The crate's version is the day it is written, the stamp bsmeta also puts on
+    # the deposited zip, so a crate and its file on BioStudies name one version.
+    from builder.config import now
+
+    crate.root_dataset["version"] = now().strftime("%Y.%m.%d")
     crate.root_dataset["additionalType"] = "Investigation"
     # Base RO-Crate MUST: the Root Data Entity has a license. One the depositor
     # stated wins; otherwise the crate says the terms were never stated rather
