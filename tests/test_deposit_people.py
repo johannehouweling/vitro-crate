@@ -26,7 +26,7 @@ from typing import Any
 
 import pytest
 
-from builder.engine import AgentEngine, _read_declared_people
+from builder.engine import AgentEngine, _people_text, _read_declared_people
 from builder.state import CrateState, Entity
 from builder.tools import drafters
 from builder.tools.builder import assemble_crate
@@ -158,6 +158,15 @@ class TestExtractDepositPeople:
             _organisation(Name="Universiteit Utrecht", RORID=None),
         )
         assert extract_deposit_people(text) is None
+
+    def test_an_author_without_an_orcid_keeps_the_e_mail_and_role(self) -> None:
+        """S-VHPS20 names three of its eleven authors without an ORCID, each with an
+        e-mail address and a role: a person is drafted by that name all the same."""
+        author = _author(
+            Name="Celina Malyar", **{"E-mail": "someone@example.org"}, Role="Data processor"
+        )
+        stated = {"name": "Celina Malyar", "email": "someone@example.org", "jobTitle": "Data processor"}
+        assert extract_deposit_people(_descriptor(author)) == ([stated], [])
 
     def test_an_identifier_of_another_scheme_is_not_read(self) -> None:
         record = {
@@ -311,6 +320,12 @@ class TestTheSessionKeepsThem:
 
     def test_a_session_that_holds_none_saves_none(self) -> None:
         assert not {"people", "organizations"} & set(CrateState().metadata.to_dict())
+
+    def test_the_notice_counts_only_the_orcids_stated(self) -> None:
+        malyar = {"name": "Celina Malyar", "email": "someone@example.org"}
+        assert _people_text(([HAMERS, malyar], [VU])) == (
+            "the identifiers of its people (1 ORCID, 1 ROR)"
+        )
 
 
 def _graph(state: CrateState) -> list[dict[str, Any]]:

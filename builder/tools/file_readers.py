@@ -1304,7 +1304,8 @@ def extract_deposit_people(
 
     ``(people, organisations)``: one ``{"name": <name>, "orcid": <ORCID iD>}`` per
     person and one ``{"name": <name>, "ror": <ROR id>}`` per organisation, in document
-    order, each only where both are stated, since a name alone identifies nobody. A
+    order, each only where both are stated, since a name alone identifies nobody; an
+    author section without an ORCID is kept for its e-mail address and role (below). A
     BioStudies descriptor states them as
 
     .. code-block:: json
@@ -1340,12 +1341,12 @@ def extract_deposit_people(
     def _keep(name: Any, key: str, identifier: Any, contact: dict[str, Any] | None = None) -> None:
         if not (isinstance(name, str) and name.strip()):
             return
-        if not (isinstance(identifier, str) and identifier.strip()):
-            return
-        stated = {"name": name.strip(), key: identifier.strip()}
-        for field, value in (contact or {}).items():
+        stated = {"name": name.strip()}
+        for field, value in ((key, identifier), *(contact or {}).items()):
             if isinstance(value, str) and value.strip():
                 stated[field] = value.strip()
+        if len(stated) == 1:  # a name alone
+            return
         kept = people if key == "orcid" else organisations
         if stated not in kept:
             kept.append(stated)

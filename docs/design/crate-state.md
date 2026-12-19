@@ -14,7 +14,8 @@ CrateState {
                                      # will not overwrite it
         funding: [{ funder, identifier }],  # as the deposit states it; either key optional
         grants: { number: { acronym, title, url, doi, programme, funder_ror } },  # CORDIS-confirmed
-        people: [{ name, orcid }], organizations: [{ name, ror }],  # identifiers only
+        people: [{ name, orcid, email, jobTitle }],  # the name, and whichever the deposit states
+        organizations: [{ name, ror }],
         doi, input_path, output_path, exported_at: str | None,
         metadata_only: bool,  # export writes no payload; read by export_crate alone
         profile: str,         # "isa-tox" | "isa" (D18): conformsTo and the layers judged
